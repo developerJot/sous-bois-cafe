@@ -2197,3 +2197,885 @@ a {
         animation: none;
     }
 }
+
+
+
+
+
+
+
+
+/* =========================================
+           ABOUT US (story + features + team + call to action)
+           all classes start with sous-bois-about- so nothing else on the site is touched
+        ========================================= */
+.sous-bois-about {
+    --sous-bois-about-radius: 22px;
+    position: relative;
+    background: var(--cream);
+    padding: 70px 0 80px;
+    overflow: hidden;
+}
+
+/* soft golden glow */
+.sous-bois-about::before {
+    content: "";
+    position: absolute;
+    top: 18%;
+    left: 70%;
+    width: 800px;
+    height: 600px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--gold) 20%, transparent) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+.sous-bois-about .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* decorative leaves */
+.sous-bois-about-leaf {
+    position: absolute;
+    color: var(--green-light);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sous-bois-about-leaf.leaf-a {
+    left: -20px;
+    top: 40px;
+    font-size: 120px;
+    transform: rotate(35deg);
+}
+
+.sous-bois-about-leaf.leaf-b {
+    left: -10px;
+    top: 36%;
+    font-size: 100px;
+    transform: rotate(-25deg);
+}
+
+.sous-bois-about-leaf.leaf-c {
+    right: -15px;
+    top: 52%;
+    font-size: 120px;
+    transform: rotate(-30deg) scaleX(-1);
+}
+
+.sous-bois-about-leaf.leaf-d {
+    right: -10px;
+    bottom: 40px;
+    font-size: 130px;
+    transform: rotate(30deg) scaleX(-1);
+}
+
+/* ---------- Shared text ---------- */
+.sous-bois-about-tag {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+    color: var(--green-light);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+}
+
+.sous-bois-about-tag::after {
+    content: "";
+    width: 70px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.sous-bois-about-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--green);
+    font-size: clamp(36px, 4.4vw, 54px);
+    line-height: 1.1;
+    margin-bottom: 22px;
+}
+
+.sous-bois-about-text {
+    color: var(--green-light);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.8;
+    max-width: 460px;
+    margin-bottom: 16px;
+}
+
+.sous-bois-about-text strong {
+    color: var(--green);
+    font-weight: 500;
+}
+
+/* ---------- Button ---------- */
+.sous-bois-about-btn {
+    display: inline-block;
+    margin-top: 12px;
+    background: var(--green);
+    color: var(--cream);
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sous-bois-about-btn:hover {
+    background: var(--green-light);
+    color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--green) 30%, transparent);
+}
+
+.sous-bois-about-btn i {
+    margin-left: 8px;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.sous-bois-about-btn:hover i {
+    transform: translateX(5px);
+}
+
+/* cream button (used on the dark green band) */
+.sous-bois-about-btn.is-light {
+    background: var(--cream);
+    color: var(--green);
+    margin-top: 0;
+    white-space: nowrap;
+}
+
+.sous-bois-about-btn.is-light:hover {
+    background: var(--gold);
+    color: var(--green);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--black) 50%, transparent);
+}
+
+/* ---------- Photos ---------- */
+.sous-bois-about-photo {
+    position: relative;
+    border-radius: var(--sous-bois-about-radius);
+    border: 1px solid var(--gold);
+    overflow: hidden;
+    box-shadow: 0 24px 50px color-mix(in srgb, var(--green) 30%, transparent);
+    background: var(--green-light);
+}
+
+.sous-bois-about-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s ease;
+}
+
+.sous-bois-about-photo:hover img {
+    transform: scale(1.05);
+}
+
+/* ---------- 1. Our story ---------- */
+.sous-bois-about-story {
+    margin-bottom: 50px;
+}
+
+.sous-bois-about-story .sous-bois-about-photo {
+    height: 400px;
+}
+
+.sous-bois-about-story-media {
+    position: relative;
+}
+
+/* leaves that overlap the photo */
+.sous-bois-about-photo-leaf {
+    position: absolute;
+    left: -44px;
+    top: 70px;
+    font-size: 110px;
+    color: color-mix(in srgb, var(--green-light) 55%, var(--cream));
+    transform: rotate(-30deg);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.sous-bois-about-photo-leaf.leaf-2 {
+    top: 150px;
+    left: -60px;
+    font-size: 80px;
+    transform: rotate(20deg) scaleX(-1);
+}
+
+/* ---------- 2. Features strip ---------- */
+.sous-bois-about-features {
+    background: var(--green);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px 10px;
+    margin-bottom: 60px;
+    box-shadow: 0 20px 40px color-mix(in srgb, var(--green) 25%, transparent);
+}
+
+.sous-bois-about-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    text-align: center;
+}
+
+.sous-bois-about-feature i {
+    font-size: 30px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    transition: transform 0.3s ease;
+}
+
+.sous-bois-about-feature:hover i {
+    transform: scale(1.15);
+}
+
+.sous-bois-about-feature h3 {
+    margin: 0;
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.sous-bois-about-feature span {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 300;
+}
+
+/* vertical dividers on laptop */
+@media (min-width: 768px) {
+    .sous-bois-about-features .col-md-3:not(:last-child) {
+        border-right: 1px solid var(--border);
+    }
+}
+
+/* ---------- 3. Our team ---------- */
+.sous-bois-about-team .sous-bois-about-photo {
+    height: 360px;
+}
+
+.sous-bois-about-stats {
+    display: flex;
+    align-items: center;
+    margin-top: 34px;
+}
+
+.sous-bois-about-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 22px;
+}
+
+.sous-bois-about-stat:first-child {
+    padding-left: 0;
+}
+
+.sous-bois-about-stat:not(:last-child) {
+    border-right: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
+}
+
+.sous-bois-about-stat-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--green);
+    font-size: 17px;
+}
+
+.sous-bois-about-stat strong {
+    display: block;
+    color: var(--green);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.sous-bois-about-stat span {
+    color: var(--green-light);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* ---------- 4. Call to action band ---------- */
+.sous-bois-about-cta {
+    position: relative;
+    background: var(--green);
+    padding: 70px 0 56px;
+    overflow: hidden;
+}
+
+/* wavy cream edge on top */
+.sous-bois-about-cta::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -10%;
+    width: 120%;
+    height: 34px;
+    background: var(--cream);
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.sous-bois-about-cta .container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.sous-bois-about-cta-leaf {
+    position: absolute;
+    color: var(--gold);
+    opacity: 0.14;
+    pointer-events: none;
+}
+
+.sous-bois-about-cta-leaf.leaf-a {
+    left: -15px;
+    bottom: -20px;
+    font-size: 120px;
+    transform: rotate(35deg);
+}
+
+.sous-bois-about-cta-leaf.leaf-b {
+    right: -10px;
+    bottom: -20px;
+    font-size: 120px;
+    transform: rotate(-35deg) scaleX(-1);
+}
+
+.sous-bois-about-cta h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--cream);
+    font-size: clamp(30px, 3.6vw, 46px);
+    line-height: 1.15;
+    margin: 0 0 6px;
+}
+
+.sous-bois-about-cta p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--cream);
+    font-size: clamp(20px, 2.2vw, 28px);
+    margin: 0;
+}
+
+/* ---------- Tablet + phone ---------- */
+@media (max-width: 991.98px) {
+    .sous-bois-about {
+        padding: 50px 0 60px;
+    }
+
+    .sous-bois-about-story,
+    .sous-bois-about-team {
+        text-align: center;
+    }
+
+    .sous-bois-about-tag {
+        justify-content: center;
+    }
+
+    .sous-bois-about-tag::before {
+        content: "";
+        width: 40px;
+        height: 1px;
+        background: var(--gold);
+    }
+
+    .sous-bois-about-text {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .sous-bois-about-story .sous-bois-about-photo,
+    .sous-bois-about-team .sous-bois-about-photo {
+        height: 300px;
+        margin: 30px 0;
+    }
+
+    .sous-bois-about-photo-leaf {
+        display: none;
+    }
+
+    .sous-bois-about-stats {
+        justify-content: center;
+    }
+
+    .sous-bois-about-leaf.leaf-c,
+    .sous-bois-about-leaf.leaf-d {
+        display: none;
+    }
+
+    .sous-bois-about-features {
+        margin-bottom: 40px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .sous-bois-about-features .col-6 {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .sous-bois-about-cta .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .sous-bois-about-cta {
+        padding: 64px 0 44px;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .sous-bois-about-story .sous-bois-about-photo,
+    .sous-bois-about-team .sous-bois-about-photo {
+        height: 240px;
+    }
+
+    /* 3 stats stack neatly on small phones */
+    .sous-bois-about-stats {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .sous-bois-about-stat,
+    .sous-bois-about-stat:first-child {
+        padding: 0;
+        border-right: none !important;
+        width: 190px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+           OUR LOCATION - CONTACT BAR
+        ========================================= */
+.our-location-info {
+    --our-location-radius: 22px;
+    position: relative;
+    z-index: 5;
+    margin-top: -62px;
+    padding-bottom: 34px;
+    /* top 62px lets the hero show behind the bar, the rest is cream */
+    background: linear-gradient(to bottom, transparent 62px, var(--cream) 62px);
+}
+
+.our-location-info-bar {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    background: var(--green);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 28px 30px;
+    box-shadow: 0 24px 50px color-mix(in srgb, var(--green) 35%, transparent);
+}
+
+.our-location-info-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 4px 20px;
+}
+
+.our-location-info-item+.our-location-info-item {
+    border-left: 1px solid var(--border);
+}
+
+.our-location-info-icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--green);
+    font-size: 22px;
+    transition: all 0.3s ease;
+}
+
+.our-location-info-item:hover .our-location-info-icon {
+    background: var(--gold);
+    transform: scale(1.08);
+}
+
+.our-location-info-label {
+    display: block;
+    color: var(--cream);
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 2px;
+}
+
+.our-location-info-value {
+    display: block;
+    color: var(--cream);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.4;
+}
+
+a.our-location-info-value {
+    font-size: 26px;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+a.our-location-info-value:hover {
+    color: var(--gold);
+}
+
+/* leaves that stick out of the bar corners */
+.our-location-info-leaf {
+    position: absolute;
+    font-size: 100px;
+    color: var(--green-light);
+    pointer-events: none;
+}
+
+.our-location-info-leaf.leaf-a {
+    left: -34px;
+    bottom: -36px;
+    transform: rotate(40deg);
+}
+
+.our-location-info-leaf.leaf-b {
+    right: -34px;
+    bottom: -46px;
+    font-size: 120px;
+    transform: rotate(-40deg) scaleX(-1);
+}
+
+/* =========================================
+           OUR LOCATION - MAP
+        ========================================= */
+.our-location-map-section {
+    position: relative;
+    background: var(--cream);
+    padding: 0 0 80px;
+    scroll-margin-top: 90px;
+}
+
+.our-location-map {
+    height: 500px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--green-light);
+    box-shadow: 0 20px 40px color-mix(in srgb, var(--green) 20%, transparent);
+}
+
+.our-location-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* =========================================
+           OUR LOCATION - PLAN YOUR VISIT
+        ========================================= */
+.our-location-visit {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 500px;
+    background: var(--green);
+    padding: 90px 0 50px;
+    overflow: hidden;
+}
+
+/* wavy cream edge on top */
+.our-location-visit::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -10%;
+    width: 120%;
+    height: 46px;
+    background: var(--cream);
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    z-index: 3;
+}
+
+.our-location-visit .container {
+    position: relative;
+    z-index: 2;
+}
+
+.our-location-visit-leaf {
+    position: absolute;
+    color: var(--gold);
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.our-location-visit-leaf.leaf-a {
+    right: -15px;
+    top: 80px;
+    font-size: 110px;
+    transform: rotate(-35deg) scaleX(-1);
+}
+
+.our-location-visit-leaf.leaf-b {
+    right: -10px;
+    bottom: 60px;
+    font-size: 120px;
+    transform: rotate(30deg) scaleX(-1);
+}
+
+/* photo */
+.our-location-visit-img {
+    position: relative;
+    height: 300px;
+    margin-bottom: 36px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.our-location-visit-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s ease;
+}
+
+.our-location-visit-img:hover img {
+    transform: scale(1.05);
+}
+
+/* text */
+.our-location-visit-tag {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+    color: var(--cream);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.our-location-visit-tag::after {
+    content: "";
+    flex: 1;
+    max-width: 260px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+}
+
+.our-location-visit-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--cream);
+    font-size: clamp(36px, 4.4vw, 52px);
+    line-height: 1.1;
+    margin-bottom: 18px;
+}
+
+.our-location-visit-text {
+    color: var(--cream);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 440px;
+    margin-bottom: 30px;
+}
+
+.our-location-perks {
+    display: flex;
+    gap: 30px;
+}
+
+.our-location-perk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: 400;
+    text-align: center;
+}
+
+.our-location-perk-icon {
+    width: 66px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    font-size: 25px;
+    color: var(--gold);
+    transition: all 0.3s ease;
+}
+
+.our-location-perk:hover .our-location-perk-icon {
+    background: var(--gold);
+    color: var(--green);
+    transform: translateY(-4px);
+}
+
+/* ---------- Laptop: photo sticks to the left edge ---------- */
+@media (min-width: 992px) {
+    .our-location-visit-img {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        bottom: 16px;
+        width: 52%;
+        height: auto;
+        margin: 0;
+        border: none;
+        border-radius: 0 90px 90px 0 / 0 80px 80px 0;
+        z-index: 1;
+    }
+}
+
+/* ---------- Tablet + phone ---------- */
+@media (max-width: 991.98px) {
+    .our-location-visit {
+        display: block;
+        padding: 76px 0 56px;
+    }
+
+    .our-location-visit-text-wrap {
+        text-align: center;
+    }
+
+    .our-location-visit-tag {
+        justify-content: center;
+    }
+
+    .our-location-visit-tag::before {
+        content: "";
+        width: 40px;
+        height: 1px;
+        background: var(--gold);
+        opacity: 0.6;
+    }
+
+    .our-location-visit-text {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .our-location-perks {
+        justify-content: center;
+    }
+
+    .our-location-visit-leaf.leaf-a {
+        display: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .our-location-info {
+        margin-top: -52px;
+        background: linear-gradient(to bottom, transparent 52px, var(--cream) 52px);
+    }
+
+    .our-location-info-bar {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 24px 18px;
+        border-radius: 22px;
+    }
+
+    .our-location-info-item {
+        justify-content: flex-start;
+        padding: 0 6px;
+    }
+
+    .our-location-info-item+.our-location-info-item {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding-top: 18px;
+    }
+
+    a.our-location-info-value {
+        font-size: 22px;
+    }
+
+    .our-location-info-leaf {
+        display: none;
+    }
+
+    .our-location-map-section {
+        padding-bottom: 60px;
+    }
+
+    .our-location-map {
+        height: 350px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .our-location-perks {
+        gap: 16px;
+    }
+
+    .our-location-perk {
+        font-size: 13px;
+    }
+
+    .our-location-perk-icon {
+        width: 58px;
+        height: 58px;
+        font-size: 22px;
+    }
+
+    .our-location-visit-img {
+        height: 240px;
+    }
+}

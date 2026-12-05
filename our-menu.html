@@ -48,7 +48,7 @@
                     <ul class="navbar-nav ms-lg-auto align-items-lg-center">
 
                         <li class="nav-item">
-                            <a class="nav-link active" href="index.html">Home</a>
+                            <a class="nav-link" href="index.html">Home</a>
                         </li>
 
 
@@ -57,7 +57,7 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="./our-menu.html">Our Menu</a>
+                            <a class="nav-link active" href="./our-menu.html">Our Menu</a>
                         </li>
                         <!-- Services dropdown (laptop + mobile) -->
                         <!-- <li class="nav-item dropdown">
@@ -567,29 +567,172 @@
             cursor: not-allowed;
         }
 
+        /* ---------- Search ---------- */
+        .our-menu-tools {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .our-menu-search {
+            position: relative;
+            width: 250px;
+        }
+
+        .our-menu-search input {
+            width: 100%;
+            appearance: none;
+            -webkit-appearance: none;
+            background: transparent;
+            border: 1px solid var(--gold);
+            border-radius: 50px;
+            padding: 10px 40px 10px 42px;
+            color: var(--green);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .our-menu-search input::placeholder {
+            color: var(--green-light);
+            opacity: 0.7;
+        }
+
+        .our-menu-search input::-webkit-search-cancel-button {
+            display: none;
+        }
+
+        .our-menu-search input:hover,
+        .our-menu-search input:focus {
+            background: color-mix(in srgb, var(--gold) 18%, transparent);
+            outline: none;
+        }
+
+        .our-menu-search input:focus {
+            border-color: var(--green);
+        }
+
+        .our-menu-search-icon {
+            position: absolute;
+            left: 17px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 13px;
+            color: var(--green);
+            pointer-events: none;
+        }
+
+        .our-menu-search-clear {
+            position: absolute;
+            right: 7px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 26px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: var(--green);
+            color: var(--cream);
+            border: none;
+            border-radius: 50%;
+            font-size: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .our-menu-search-clear:hover {
+            background: var(--gold);
+            color: var(--green);
+        }
+
+        .our-menu-search.has-value .our-menu-search-clear {
+            display: flex;
+        }
+
+        /* ---------- Nothing found ---------- */
+        .our-menu-empty {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .our-menu-empty[hidden] {
+            display: none;
+        }
+
+        .our-menu-empty i {
+            display: block;
+            margin-bottom: 14px;
+            font-size: 38px;
+            color: var(--gold);
+        }
+
+        .our-menu-empty h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            font-size: 30px;
+            color: var(--green);
+            margin-bottom: 6px;
+        }
+
+        .our-menu-empty p {
+            color: var(--green-light);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .our-menu-empty button {
+            background: var(--green);
+            color: var(--cream);
+            border: none;
+            border-radius: 50px;
+            padding: 11px 26px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .our-menu-empty button:hover {
+            background: var(--green-light);
+            color: var(--gold);
+        }
+
+        /* card info always fills the bottom, so every card is the same height */
+        .our-menu-card-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
         /* ---------- Tablet + phone ---------- */
         @media (max-width: 991.98px) {
             .our-menu-main {
-                --our-menu-card-media-height: 170px;
-                padding: 40px 0 70px;
+                padding: 28px 0 70px;
             }
 
+            /* ===== categories: a clean swipe row of pills (no dark box) ===== */
             .our-menu-side {
-                margin-bottom: 30px;
-                padding: 12px 12px 14px;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                padding: 0;
+                margin-bottom: 20px;
             }
 
             .our-menu-side-head {
-                font-size: 26px;
-                padding: 6px 6px 14px;
+                display: none;
             }
 
-            /* categories become a swipe row of pills */
             .our-menu-cat-list {
                 display: flex;
                 gap: 8px;
                 overflow-x: auto;
-                padding-bottom: 4px;
+                margin: 0 -12px;
+                padding: 2px 12px 8px;
+                scroll-snap-type: x proximity;
                 scrollbar-width: none;
             }
 
@@ -599,24 +742,34 @@
 
             .our-menu-cat-list li {
                 flex: 0 0 auto;
+                scroll-snap-align: start;
             }
 
             .our-menu-cat {
                 width: auto;
-                border: 1px solid var(--border);
+                gap: 8px;
+                padding: 8px 10px 8px 16px;
+                border: 1px solid var(--gold);
                 border-radius: 50px;
-                padding: 9px 12px 9px 18px;
-                font-size: 18px;
+                color: var(--green);
+                font-size: 17px;
                 white-space: nowrap;
             }
 
             .our-menu-cat-list li:last-child .our-menu-cat,
             .our-menu-cat-list li:has(+ li .our-menu-cat.is-active) .our-menu-cat {
-                border-bottom-color: var(--border);
+                border-bottom-color: var(--gold);
             }
 
-            .our-menu-cat.is-active {
-                border-color: var(--cream);
+            .our-menu-cat:hover {
+                color: var(--green);
+            }
+
+            .our-menu-cat.is-active,
+            .our-menu-cat.is-active:hover {
+                background: var(--green);
+                border-color: var(--green);
+                color: var(--cream);
             }
 
             .our-menu-cat.is-active .our-menu-cat-arrow {
@@ -624,9 +777,74 @@
             }
 
             .our-menu-cat-count {
-                min-width: 26px;
-                height: 26px;
+                min-width: 24px;
+                height: 24px;
                 font-size: 11px;
+                background: color-mix(in srgb, var(--gold) 40%, transparent);
+                color: var(--green);
+            }
+
+            .our-menu-cat.is-active .our-menu-cat-count {
+                background: var(--gold);
+                color: var(--green);
+            }
+
+            /* ===== toolbar: search on top, then count + sort ===== */
+            .our-menu-toolbar {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                align-items: center;
+                gap: 12px 10px;
+                margin-bottom: 18px;
+                scroll-margin-top: 90px;
+            }
+
+            .our-menu-tools {
+                display: contents;
+            }
+
+            .our-menu-search {
+                grid-column: 1 / -1;
+                order: -1;
+                width: 100%;
+            }
+
+            .our-menu-search input {
+                padding-top: 12px;
+                padding-bottom: 12px;
+                font-size: 14px;
+                background: color-mix(in srgb, var(--gold) 12%, transparent);
+            }
+
+            .our-menu-sort select {
+                padding: 9px 34px 9px 16px;
+                font-size: 12px;
+            }
+
+            .our-menu-sort i {
+                right: 14px;
+            }
+
+            /* ===== cards: square photo, tidy text ===== */
+            .our-menu-card-media {
+                height: auto;
+                aspect-ratio: 4 / 3;
+            }
+
+            .our-menu-card-info {
+                padding: 10px 8px 12px;
+            }
+
+            .our-menu-card-name {
+                font-size: 18px;
+            }
+
+            .our-menu-card-price {
+                font-size: 14px;
+            }
+
+            .our-menu-pager-wrap {
+                margin-top: 30px;
             }
 
             .our-menu-leaf.leaf-c,
@@ -637,29 +855,42 @@
 
         @media (max-width: 575.98px) {
             .our-menu-main {
-                --our-menu-card-media-height: 140px;
                 --our-menu-gap: 12px;
-                padding: 30px 0 60px;
+                padding: 22px 0 60px;
             }
 
-            .our-menu-toolbar {
-                margin-bottom: 16px;
+            .our-menu-card {
+                border-radius: 14px;
             }
 
-            .our-menu-showing {
-                font-size: 14px;
+            .our-menu-card-media {
+                aspect-ratio: 1 / 1;
             }
 
             .our-menu-card-name {
-                font-size: 17px;
+                font-size: 16px;
             }
 
             .our-menu-card-price {
-                font-size: 14px;
+                font-size: 13px;
             }
 
-            .our-menu-pager-wrap {
-                margin-top: 30px;
+            .our-menu-showing {
+                font-size: 13px;
+            }
+
+            .our-menu-pager {
+                gap: 6px;
+                padding: 6px 10px;
+            }
+
+            .our-menu-pager button {
+                width: 32px;
+                height: 32px;
+            }
+
+            .our-menu-empty {
+                padding: 40px 10px;
             }
         }
 
@@ -700,7 +931,16 @@
 
                         <ul class="our-menu-cat-list" id="ourMenuCats">
                             <li>
-                                <button type="button" class="our-menu-cat is-active" data-cat="drinks">
+                                <button type="button" class="our-menu-cat is-active" data-cat="all">
+                                    <span>All</span>
+                                    <span class="our-menu-cat-meta">
+                                        <span class="our-menu-cat-count">48</span>
+                                        <i class="fa-solid fa-chevron-right our-menu-cat-arrow"></i>
+                                    </span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="our-menu-cat" data-cat="drinks">
                                     <span>Drinks</span>
                                     <span class="our-menu-cat-meta">
                                         <span class="our-menu-cat-count">12</span>
@@ -761,16 +1001,30 @@
                 <div class="col-lg-9">
 
                     <div class="our-menu-toolbar" id="ourMenuTop">
-                        <p class="our-menu-showing" id="ourMenuShowing">Showing 1–8 of 12 Items</p>
+                        <p class="our-menu-showing" id="ourMenuShowing">Showing 1–8 of 48 Items</p>
 
-                        <div class="our-menu-sort">
-                            <select id="ourMenuSort" aria-label="Sort products">
-                                <option value="popularity">Sort by: Popularity</option>
-                                <option value="low">Sort by: Price, low to high</option>
-                                <option value="high">Sort by: Price, high to low</option>
-                                <option value="az">Sort by: Name, A to Z</option>
-                            </select>
-                            <i class="fa-solid fa-chevron-down"></i>
+                        <div class="our-menu-tools">
+
+                            <!-- Search -->
+                            <div class="our-menu-search" id="ourMenuSearchWrap">
+                                <i class="fa-solid fa-magnifying-glass our-menu-search-icon"></i>
+                                <input type="search" id="ourMenuSearch" placeholder="Search products..."
+                                    autocomplete="off" aria-label="Search products">
+                                <button type="button" class="our-menu-search-clear" id="ourMenuSearchClear"
+                                    aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+
+                            <!-- Sort -->
+                            <div class="our-menu-sort">
+                                <select id="ourMenuSort" aria-label="Sort products">
+                                    <option value="popularity">Sort by: Popularity</option>
+                                    <option value="low">Sort by: Price, low to high</option>
+                                    <option value="high">Sort by: Price, high to low</option>
+                                    <option value="az">Sort by: Name, A to Z</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+
                         </div>
                     </div>
 
@@ -1510,6 +1764,14 @@
 
                     </div>
 
+                    <!-- Shown when the search finds nothing -->
+                    <div class="our-menu-empty" id="ourMenuEmpty" hidden>
+                        <i class="fa-solid fa-mug-hot"></i>
+                        <h3>No products found</h3>
+                        <p>Try another word or pick a different category.</p>
+                        <button type="button" id="ourMenuReset">Show all products</button>
+                    </div>
+
                     <!-- Pagination -->
                     <div class="our-menu-pager-wrap">
                         <nav class="our-menu-pager" id="ourMenuPager" aria-label="Menu pages"></nav>
@@ -1525,7 +1787,7 @@
     <!-- =========================================
          OUR MENU: SIDEBAR + PRODUCTS (SCRIPT)
          Products and categories are plain HTML above.
-         This script only filters by category, sorts and paginates (8 per page).
+         This script only filters (category + search), sorts and paginates (8 per page).
     ========================================= -->
     <script>
         (function () {
@@ -1535,27 +1797,45 @@
             var PER_PAGE = 8;
 
             var items = Array.prototype.slice.call(grid.querySelectorAll('.our-menu-item'));
+            items.forEach(function (el, i) { el._index = i; }); // original position (used when sort values are equal)
+
             var catButtons = document.querySelectorAll('.our-menu-cat');
             var showing = document.getElementById('ourMenuShowing');
             var sortSelect = document.getElementById('ourMenuSort');
             var pager = document.getElementById('ourMenuPager');
             var top = document.getElementById('ourMenuTop');
+            var searchBox = document.getElementById('ourMenuSearch');
+            var searchWrap = document.getElementById('ourMenuSearchWrap');
+            var searchClear = document.getElementById('ourMenuSearchClear');
+            var empty = document.getElementById('ourMenuEmpty');
+            var resetBtn = document.getElementById('ourMenuReset');
 
-            var state = { cat: 'drinks', sort: 'popularity', page: 1 };
+            var state = { cat: 'all', sort: 'popularity', page: 1, query: '' };
+
+            // "Éclair" and "eclair" are the same when searching
+            function clean(text) {
+                return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+            }
 
             function sortList(list) {
                 list.sort(function (a, b) {
-                    if (state.sort === 'low') return a.dataset.price - b.dataset.price;
-                    if (state.sort === 'high') return b.dataset.price - a.dataset.price;
-                    if (state.sort === 'az') return a.dataset.name.localeCompare(b.dataset.name);
-                    return a.dataset.order - b.dataset.order; // popularity
+                    var diff = 0;
+                    if (state.sort === 'low') diff = a.dataset.price - b.dataset.price;
+                    else if (state.sort === 'high') diff = b.dataset.price - a.dataset.price;
+                    else if (state.sort === 'az') diff = a.dataset.name.localeCompare(b.dataset.name);
+                    else diff = a.dataset.order - b.dataset.order; // popularity
+                    return diff || a._index - b._index;
                 });
                 return list;
             }
 
             function render() {
+                var q = clean(state.query);
+
                 var list = sortList(items.filter(function (el) {
-                    return el.dataset.category === state.cat;
+                    var inCat = state.cat === 'all' || el.dataset.category === state.cat;
+                    var inSearch = !q || clean(el.dataset.name).indexOf(q) !== -1;
+                    return inCat && inSearch;
                 }));
 
                 var total = list.length;
@@ -1564,19 +1844,22 @@
                 var start = (state.page - 1) * PER_PAGE;
                 var end = start + PER_PAGE;
 
-                // hide products from other categories
-                items.forEach(function (el) {
-                    if (el.dataset.category !== state.cat) el.classList.add('is-hidden');
-                });
-
-                // put the chosen category in sorted order, show only this page
+                // hide everything first, then show this page
+                items.forEach(function (el) { el.classList.add('is-hidden'); });
                 list.forEach(function (el, i) {
                     grid.appendChild(el);
                     el.classList.toggle('is-hidden', i < start || i >= end);
                 });
 
-                // "Showing 1-8 of 12 Items"
-                showing.textContent = 'Showing ' + (start + 1) + '–' + Math.min(end, total) + ' of ' + total + ' Items';
+                // "Showing 1-8 of 48 Items"
+                if (total === 0) {
+                    showing.textContent = 'No items found';
+                } else {
+                    showing.textContent = 'Showing ' + (start + 1) + '–' + Math.min(end, total) + ' of ' + total + ' Items' +
+                        (state.query.trim() ? ' for “' + state.query.trim() + '”' : '');
+                }
+
+                empty.hidden = total !== 0;
 
                 // pagination (hidden when there is only one page)
                 if (pages === 1) {
@@ -1592,15 +1875,55 @@
                 pager.innerHTML = html;
             }
 
+            function setCategory(cat) {
+                state.cat = cat;
+                catButtons.forEach(function (b) {
+                    b.classList.toggle('is-active', b.dataset.cat === cat);
+                });
+            }
+
+            function clearSearch() {
+                searchBox.value = '';
+                state.query = '';
+                searchWrap.classList.remove('has-value');
+            }
+
             // category click
             catButtons.forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    catButtons.forEach(function (b) { b.classList.remove('is-active'); });
-                    btn.classList.add('is-active');
-                    state.cat = btn.dataset.cat;
+                    setCategory(btn.dataset.cat);
                     state.page = 1;
                     render();
+                    // on phones, keep the chosen pill in view
+                    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
                 });
+            });
+
+            // search typing
+            searchBox.addEventListener('input', function () {
+                state.query = searchBox.value;
+                searchWrap.classList.toggle('has-value', searchBox.value.length > 0);
+                state.page = 1;
+                render();
+            });
+
+            searchBox.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') { clearSearch(); state.page = 1; render(); }
+            });
+
+            searchClear.addEventListener('click', function () {
+                clearSearch();
+                state.page = 1;
+                render();
+                searchBox.focus();
+            });
+
+            // "Show all products" button in the empty message
+            resetBtn.addEventListener('click', function () {
+                clearSearch();
+                setCategory('all');
+                state.page = 1;
+                render();
             });
 
             // sort change
