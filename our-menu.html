@@ -167,6 +167,7 @@
             background: var(--cream);
             padding: 60px 0 90px;
             overflow: hidden;
+            overflow: clip;
         }
 
         /* dark green curved strip at the bottom (same as the home page) */
@@ -732,7 +733,6 @@
                 overflow-x: auto;
                 margin: 0 -12px;
                 padding: 2px 12px 8px;
-                scroll-snap-type: x proximity;
                 scrollbar-width: none;
             }
 
@@ -742,7 +742,6 @@
 
             .our-menu-cat-list li {
                 flex: 0 0 auto;
-                scroll-snap-align: start;
             }
 
             .our-menu-cat {
@@ -1784,11 +1783,7 @@
 
     </section>
 
-    <!-- =========================================
-         OUR MENU: SIDEBAR + PRODUCTS (SCRIPT)
-         Products and categories are plain HTML above.
-         This script only filters (category + search), sorts and paginates (8 per page).
-    ========================================= -->
+
     <script>
         (function () {
             var grid = document.getElementById('ourMenuGrid');
@@ -1823,7 +1818,7 @@
                     if (state.sort === 'low') diff = a.dataset.price - b.dataset.price;
                     else if (state.sort === 'high') diff = b.dataset.price - a.dataset.price;
                     else if (state.sort === 'az') diff = a.dataset.name.localeCompare(b.dataset.name);
-                    else diff = a.dataset.order - b.dataset.order; // popularity
+                    else diff = 0; // popularity = the order the products are written in the HTML
                     return diff || a._index - b._index;
                 });
                 return list;
@@ -1894,8 +1889,14 @@
                     setCategory(btn.dataset.cat);
                     state.page = 1;
                     render();
-                    // on phones, keep the chosen pill in view
-                    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                    // on phones, slide ONLY the pill row so the chosen pill is centred
+                    // (never use scrollIntoView here - it can push the whole page sideways)
+                    var row = btn.closest('.our-menu-cat-list');
+                    if (row && row.scrollWidth > row.clientWidth) {
+                        var left = row.scrollLeft + (btn.getBoundingClientRect().left - row.getBoundingClientRect().left)
+                            - (row.clientWidth - btn.offsetWidth) / 2;
+                        row.scrollTo({ left: left, behavior: 'smooth' });
+                    }
                 });
             });
 
@@ -1926,12 +1927,14 @@
                 render();
             });
 
-            // sort change
-            sortSelect.addEventListener('change', function () {
-                state.sort = sortSelect.value;
-                state.page = 1;
-                render();
-            });
+            // sort change (only if the sort dropdown is in the HTML)
+            if (sortSelect) {
+                sortSelect.addEventListener('change', function () {
+                    state.sort = sortSelect.value;
+                    state.page = 1;
+                    render();
+                });
+            }
 
             // pagination click
             pager.addEventListener('click', function (e) {
@@ -1942,7 +1945,7 @@
                 else if (go === 'next') state.page++;
                 else state.page = parseInt(go, 10);
                 render();
-                top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                window.scrollTo({ top: top.getBoundingClientRect().top + window.pageYOffset - 100, behavior: 'smooth' });
             });
 
             render();
