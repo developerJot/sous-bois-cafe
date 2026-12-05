@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Sous-Bois | Pâtisserie & Café</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./assets/style.css">
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         HEADER SECTION (sticky)
+    ========================================= -->
+    <header class="site-header" id="siteHeader">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+
+                <!-- Logo image (add your logo at images/logo.png) -->
+                <a class="navbar-brand" href="index.html">
+                    <img src="./assets/img/logo.png" alt="Sous-Bois Logo" class="logo-img">
+                </a>
+
+                <!-- Mobile toggle button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <!-- Navigation + reserve button -->
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-lg-auto align-items-lg-center">
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">Home</a>
+                        </li>
+
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="./about.html">About</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="./our-menu.html">Our Menu</a>
+                        </li>
+                        <!-- Services dropdown (laptop + mobile) -->
+                        <!-- <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    Services
+                                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="service-one.html">Service One</a></li>
+                                    <li><a class="dropdown-item" href="service-two.html">Service Two</a></li>
+                                    <li><a class="dropdown-item" href="service-three.html">Service Three</a></li>
+                                </ul>
+                            </li> -->
+
+
+
+                        <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                            <a class="btn btn-contact" href="./visit-us.html">
+                                Visit-Our-Shop <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- =========================================
+         ABOUT US: HERO (SECTION)
+    ========================================= -->
+    <section class="our-menu-hero" id="our-menu-hero">
+
+        <!-- Banner photo on the right (add your image at assets/img/about-banner.jpg) -->
+        <div class="our-menu-hero-bg">
+            <!-- TEMP internet image. Replace with ./assets/img/about-banner.jpg -->
+            <img src="./assets/img/hero-all-image.png"
+                alt="Sous-Bois cup of cappuccino with croissants and coffee beans">
+        </div>
+
+        <div class="container">
+            <nav class="our-menu-crumbs" aria-label="Breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span>About Us</span>
+            </nav>
+
+            <h1 class="our-menu-hero-title">About Us</h1>
+            <p class="our-menu-hero-sub">A place where passion<br>meets nature.</p>
+
+            <div class="our-menu-hero-divider">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- =========================================
+         ABOUT US: STYLE
+    ========================================= -->
+    <style>
+        /* =========================================
+           ABOUT US (story + features + team + call to action)
+           all classes start with sous-bois-about- so nothing else on the site is touched
+        ========================================= */
+        .sous-bois-about {
+            --sous-bois-about-radius: 22px;
+            position: relative;
+            background: var(--cream);
+            padding: 70px 0 80px;
+            overflow: hidden;
+        }
+
+        /* soft golden glow */
+        .sous-bois-about::before {
+            content: "";
+            position: absolute;
+            top: 18%;
+            left: 70%;
+            width: 800px;
+            height: 600px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, color-mix(in srgb, var(--gold) 20%, transparent) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .sous-bois-about .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* decorative leaves */
+        .sous-bois-about-leaf {
+            position: absolute;
+            color: var(--green-light);
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sous-bois-about-leaf.leaf-a {
+            left: -20px;
+            top: 40px;
+            font-size: 120px;
+            transform: rotate(35deg);
+        }
+
+        .sous-bois-about-leaf.leaf-b {
+            left: -10px;
+            top: 36%;
+            font-size: 100px;
+            transform: rotate(-25deg);
+        }
+
+        .sous-bois-about-leaf.leaf-c {
+            right: -15px;
+            top: 52%;
+            font-size: 120px;
+            transform: rotate(-30deg) scaleX(-1);
+        }
+
+        .sous-bois-about-leaf.leaf-d {
+            right: -10px;
+            bottom: 40px;
+            font-size: 130px;
+            transform: rotate(30deg) scaleX(-1);
+        }
+
+        /* ---------- Shared text ---------- */
+        .sous-bois-about-tag {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 14px;
+            color: var(--green-light);
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+        }
+
+        .sous-bois-about-tag::after {
+            content: "";
+            width: 70px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .sous-bois-about-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            color: var(--green);
+            font-size: clamp(36px, 4.4vw, 54px);
+            line-height: 1.1;
+            margin-bottom: 22px;
+        }
+
+        .sous-bois-about-text {
+            color: var(--green-light);
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.8;
+            max-width: 460px;
+            margin-bottom: 16px;
+        }
+
+        .sous-bois-about-text strong {
+            color: var(--green);
+            font-weight: 500;
+        }
+
+        /* ---------- Button ---------- */
+        .sous-bois-about-btn {
+            display: inline-block;
+            margin-top: 12px;
+            background: var(--green);
+            color: var(--cream);
+            border: none;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .sous-bois-about-btn:hover {
+            background: var(--green-light);
+            color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px color-mix(in srgb, var(--green) 30%, transparent);
+        }
+
+        .sous-bois-about-btn i {
+            margin-left: 8px;
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .sous-bois-about-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        /* cream button (used on the dark green band) */
+        .sous-bois-about-btn.is-light {
+            background: var(--cream);
+            color: var(--green);
+            margin-top: 0;
+            white-space: nowrap;
+        }
+
+        .sous-bois-about-btn.is-light:hover {
+            background: var(--gold);
+            color: var(--green);
+            box-shadow: 0 12px 28px color-mix(in srgb, var(--black) 50%, transparent);
+        }
+
+        /* ---------- Photos ---------- */
+        .sous-bois-about-photo {
+            position: relative;
+            border-radius: var(--sous-bois-about-radius);
+            border: 1px solid var(--gold);
+            overflow: hidden;
+            box-shadow: 0 24px 50px color-mix(in srgb, var(--green) 30%, transparent);
+            background: var(--green-light);
+        }
+
+        .sous-bois-about-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .sous-bois-about-photo:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ---------- 1. Our story ---------- */
+        .sous-bois-about-story {
+            margin-bottom: 50px;
+        }
+
+        .sous-bois-about-story .sous-bois-about-photo {
+            height: 400px;
+        }
+
+        .sous-bois-about-story-media {
+            position: relative;
+        }
+
+        /* leaves that overlap the photo */
+        .sous-bois-about-photo-leaf {
+            position: absolute;
+            left: -44px;
+            top: 70px;
+            font-size: 110px;
+            color: color-mix(in srgb, var(--green-light) 55%, var(--cream));
+            transform: rotate(-30deg);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .sous-bois-about-photo-leaf.leaf-2 {
+            top: 150px;
+            left: -60px;
+            font-size: 80px;
+            transform: rotate(20deg) scaleX(-1);
+        }
+
+        /* ---------- 2. Features strip ---------- */
+        .sous-bois-about-features {
+            background: var(--green);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 30px 10px;
+            margin-bottom: 60px;
+            box-shadow: 0 20px 40px color-mix(in srgb, var(--green) 25%, transparent);
+        }
+
+        .sous-bois-about-feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            text-align: center;
+        }
+
+        .sous-bois-about-feature i {
+            font-size: 30px;
+            color: var(--gold);
+            margin-bottom: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .sous-bois-about-feature:hover i {
+            transform: scale(1.15);
+        }
+
+        .sous-bois-about-feature h3 {
+            margin: 0;
+            color: var(--cream);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .sous-bois-about-feature span {
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 300;
+        }
+
+        /* vertical dividers on laptop */
+        @media (min-width: 768px) {
+            .sous-bois-about-features .col-md-3:not(:last-child) {
+                border-right: 1px solid var(--border);
+            }
+        }
+
+        /* ---------- 3. Our team ---------- */
+        .sous-bois-about-team .sous-bois-about-photo {
+            height: 360px;
+        }
+
+        .sous-bois-about-stats {
+            display: flex;
+            align-items: center;
+            margin-top: 34px;
+        }
+
+        .sous-bois-about-stat {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 22px;
+        }
+
+        .sous-bois-about-stat:first-child {
+            padding-left: 0;
+        }
+
+        .sous-bois-about-stat:not(:last-child) {
+            border-right: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
+        }
+
+        .sous-bois-about-stat-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--green);
+            font-size: 17px;
+        }
+
+        .sous-bois-about-stat strong {
+            display: block;
+            color: var(--green);
+            font-size: 22px;
+            font-weight: 500;
+            line-height: 1.1;
+        }
+
+        .sous-bois-about-stat span {
+            color: var(--green-light);
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        /* ---------- 4. Call to action band ---------- */
+        .sous-bois-about-cta {
+            position: relative;
+            background: var(--green);
+            padding: 70px 0 56px;
+            overflow: hidden;
+        }
+
+        /* wavy cream edge on top */
+        .sous-bois-about-cta::before {
+            content: "";
+            position: absolute;
+            top: -1px;
+            left: -10%;
+            width: 120%;
+            height: 34px;
+            background: var(--cream);
+            border-radius: 0 0 50% 50% / 0 0 100% 100%;
+        }
+
+        .sous-bois-about-cta .container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .sous-bois-about-cta-leaf {
+            position: absolute;
+            color: var(--gold);
+            opacity: 0.14;
+            pointer-events: none;
+        }
+
+        .sous-bois-about-cta-leaf.leaf-a {
+            left: -15px;
+            bottom: -20px;
+            font-size: 120px;
+            transform: rotate(35deg);
+        }
+
+        .sous-bois-about-cta-leaf.leaf-b {
+            right: -10px;
+            bottom: -20px;
+            font-size: 120px;
+            transform: rotate(-35deg) scaleX(-1);
+        }
+
+        .sous-bois-about-cta h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            color: var(--cream);
+            font-size: clamp(30px, 3.6vw, 46px);
+            line-height: 1.15;
+            margin: 0 0 6px;
+        }
+
+        .sous-bois-about-cta p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 500;
+            color: var(--cream);
+            font-size: clamp(20px, 2.2vw, 28px);
+            margin: 0;
+        }
+
+        /* ---------- Tablet + phone ---------- */
+        @media (max-width: 991.98px) {
+            .sous-bois-about {
+                padding: 50px 0 60px;
+            }
+
+            .sous-bois-about-story,
+            .sous-bois-about-team {
+                text-align: center;
+            }
+
+            .sous-bois-about-tag {
+                justify-content: center;
+            }
+
+            .sous-bois-about-tag::before {
+                content: "";
+                width: 40px;
+                height: 1px;
+                background: var(--gold);
+            }
+
+            .sous-bois-about-text {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .sous-bois-about-story .sous-bois-about-photo,
+            .sous-bois-about-team .sous-bois-about-photo {
+                height: 300px;
+                margin: 30px 0;
+            }
+
+            .sous-bois-about-photo-leaf {
+                display: none;
+            }
+
+            .sous-bois-about-stats {
+                justify-content: center;
+            }
+
+            .sous-bois-about-leaf.leaf-c,
+            .sous-bois-about-leaf.leaf-d {
+                display: none;
+            }
+
+            .sous-bois-about-features {
+                margin-bottom: 40px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .sous-bois-about-features .col-6 {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .sous-bois-about-cta .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .sous-bois-about-cta {
+                padding: 64px 0 44px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+
+            .sous-bois-about-story .sous-bois-about-photo,
+            .sous-bois-about-team .sous-bois-about-photo {
+                height: 240px;
+            }
+
+            /* 3 stats stack neatly on small phones */
+            .sous-bois-about-stats {
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+            }
+
+            .sous-bois-about-stat,
+            .sous-bois-about-stat:first-child {
+                padding: 0;
+                border-right: none !important;
+                width: 190px;
+            }
+        }
+    </style>
+
+    <!-- =========================================
+         ABOUT US: STORY + FEATURES + TEAM (SECTION)
+    ========================================= -->
+    <section class="sous-bois-about" id="sous-bois-about">
+
+        <!-- decorative leaves -->
+        <i class="fa-solid fa-leaf sous-bois-about-leaf leaf-a"></i>
+        <i class="fa-solid fa-leaf sous-bois-about-leaf leaf-b"></i>
+        <i class="fa-solid fa-leaf sous-bois-about-leaf leaf-c"></i>
+        <i class="fa-solid fa-leaf sous-bois-about-leaf leaf-d"></i>
+
+        <div class="container">
+
+            <!-- ===== 1. OUR STORY ===== -->
+            <div class="row align-items-center sous-bois-about-story">
+
+                <div class="col-lg-5">
+                    <p class="sous-bois-about-tag">Our Story</p>
+                    <h2 class="sous-bois-about-title">The Soul Behind<br>Sous-Bois</h2>
+                    <p class="sous-bois-about-text">
+                        At <strong>Sous-Bois</strong>, we believe in the simple joys of life — a delicious cup of
+                        coffee, a freshly <strong>baked pastry</strong>, and a <strong>cozy place</strong> to unwind.
+                    </p>
+                    <p class="sous-bois-about-text">
+                        Inspired by nature and crafted with love, our café is a space where you can relax,
+                        connect, and enjoy the finer things.
+                    </p>
+                    <a href="visit-us.html" class="sous-bois-about-btn">
+                        Our Journey <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="sous-bois-about-story-media">
+                        <i class="fa-solid fa-leaf sous-bois-about-photo-leaf"></i>
+                        <i class="fa-solid fa-leaf sous-bois-about-photo-leaf leaf-2"></i>
+                        <!-- Your cafe interior photo (already on your site) -->
+                        <div class="sous-bois-about-photo">
+                            <img src="./assets/img/the-interior.png" alt="Sous-Bois cafe interior" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ===== 2. FEATURES STRIP ===== -->
+            <div class="sous-bois-about-features">
+                <div class="row text-center">
+                    <div class="col-6 col-md-3">
+                        <div class="sous-bois-about-feature">
+                            <i class="fa-solid fa-leaf"></i>
+                            <h3>Premium Ingredients</h3>
+                            <span>Only the finest ingredients</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="sous-bois-about-feature">
+                            <i class="fa-solid fa-mug-hot"></i>
+                            <h3>Artisanal Creations</h3>
+                            <span>Crafted with care</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="sous-bois-about-feature">
+                            <i class="fa-solid fa-couch"></i>
+                            <h3>Cozy Atmosphere</h3>
+                            <span>A warm and welcoming space</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="sous-bois-about-feature">
+                            <i class="fa-regular fa-heart"></i>
+                            <h3>A Passion for Quality</h3>
+                            <span>In every bite and sip</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== 3. OUR TEAM ===== -->
+            <div class="row align-items-center sous-bois-about-team">
+
+                <div class="col-lg-6">
+                    <!-- TEMP internet image. Replace with ./assets/img/our-team.jpg -->
+                    <div class="sous-bois-about-photo">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=1000&q=80"
+                            alt="Cup of cappuccino on a wooden table" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-lg-6 ps-lg-5">
+                    <p class="sous-bois-about-tag">Our Team</p>
+                    <h2 class="sous-bois-about-title">A Little Team,<br>A Lot of Passion</h2>
+                    <p class="sous-bois-about-text">
+                        Behind Sous-Bois is a dedicated team of coffee lovers, bakers and dreamers, who pour
+                        their heart into every detail — from the perfect brew to the warmest smile.
+                    </p>
+
+                    <div class="sous-bois-about-stats">
+                        <div class="sous-bois-about-stat">
+                            <span class="sous-bois-about-stat-icon"><i class="fa-solid fa-mug-hot"></i></span>
+                            <div>
+                                <strong>5+</strong>
+                                <span>Years of Experience</span>
+                            </div>
+                        </div>
+                        <div class="sous-bois-about-stat">
+                            <span class="sous-bois-about-stat-icon"><i class="fa-regular fa-face-smile"></i></span>
+                            <div>
+                                <strong>1000+</strong>
+                                <span>Happy Customers</span>
+                            </div>
+                        </div>
+                        <div class="sous-bois-about-stat">
+                            <span class="sous-bois-about-stat-icon"><i class="fa-solid fa-star"></i></span>
+                            <div>
+                                <strong>4.9</strong>
+                                <span>Customer Rating</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================
+         ABOUT US: CALL TO ACTION BAND (SECTION)
+    ========================================= -->
+    <section class="sous-bois-about-cta" id="sous-bois-about-cta">
+
+        <i class="fa-solid fa-leaf sous-bois-about-cta-leaf leaf-a"></i>
+        <i class="fa-solid fa-leaf sous-bois-about-cta-leaf leaf-b"></i>
+
+        <div class="container">
+            <div>
+                <h2>Come, Be a Part of Our Story</h2>
+                <p>Good food. Great coffee. Better together.</p>
+            </div>
+            <a href="visit-us.html" class="sous-bois-about-btn is-light">
+                Visit Our Café <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ================= FOOTER: SECTION ================= -->
+    <footer class="site-footer">
+
+        <i class="fa-solid fa-leaf footer-leaf"></i>
+
+        <div class="container">
+            <div class="row">
+
+                <!-- Brand + logo -->
+                <div class="col-lg-4 col-md-6 footer-col">
+                    <a class="navbar-brand" href="index.html">
+                        <img src="./assets/img/logo.png" alt="Sous-Bois Logo" class="logo-img footer-logo">
+                    </a>
+                    <p class="footer-about">
+                        A cozy corner of nature in every bite. Great coffee, artisanal pastries and natural
+                        flavors in a warm and elegant atmosphere.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Explore -->
+                <div class="col-lg-2 col-md-6 col-6 footer-col">
+                    <h3 class="footer-heading">Explore</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="./our-menu.html">Our Menu</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="visit-us.html">Visit Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="col-lg-2 col-md-6 col-6 footer-col">
+                    <h3 class="footer-heading">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="service-one.html">Service One</a></li>
+                        <li><a href="service-two.html">Service Two</a></li>
+                        <li><a href="service-three.html">Service Three</a></li>
+                        <li><a href="reserve.html">Reserve a Table</a></li>
+                    </ul>
+                </div>
+
+                <!-- Visit us -->
+                <div class="col-lg-4 col-md-6 footer-col">
+                    <h3 class="footer-heading">Visit Us</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>12 Rue des Bois, 75001 Paris, France</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <a href="tel:+330100000000">+33 01 00 00 00 00</a>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <a href="mailto:hello@sous-bois.com">hello@sous-bois.com</a>
+                        </li>
+                        <li>
+                            <i class="fa-regular fa-clock"></i>
+                            <span>Every day: 8:00 AM - 9:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="footer-bottom">
+            <div class="container">
+                <span>&copy; <span id="footerYear">2026</span> Sous-Bois. All rights reserved.</span>
+                <span class="legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                </span>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- ================= FOOTER: YEAR SCRIPT ================= -->
+    <script>
+        document.getElementById('footerYear').textContent = new Date().getFullYear();
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- =========================================
+         SCRIPTS
+    ========================================= -->
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="./assets/script.js"></script>
+
+</body>
+
+</html>

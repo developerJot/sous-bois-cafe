@@ -1,0 +1,2199 @@
+/* =========================================
+           ROOT COLORS (7 variables only)
+        ========================================= */
+:root {
+    --black: #000000;
+    /* hero background (matches video) */
+    --green: #0c1c14;
+    /* header + features strip background */
+    --green-light: #14291e;
+    /* dropdown + mobile menu + hero left fade */
+    --cream: #f3e6d3;
+    /* headings, buttons */
+    --gold: #d9b98a;
+    /* accents, hover, active underline */
+    --text: #cfc6b8;
+    /* body text */
+    --border: rgba(217, 185, 138, 0.25);
+    /* borders and dividers */
+}
+
+/* =========================================
+           BASE
+        ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================================
+           HEADER SECTION (sticky)
+        ========================================= */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--green);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s ease;
+}
+
+/* shadow added by JS when page is scrolled */
+.site-header.scrolled {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.site-header .navbar {
+    padding: 14px 0;
+}
+
+/* Logo (image you will add later) */
+.logo-img {
+    height: 52px;
+    width: auto;
+    display: block;
+}
+
+/* Nav links */
+.site-header .navbar-nav .nav-link {
+    color: var(--cream);
+    font-size: 15px;
+    font-weight: 400;
+    padding: 8px 16px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.site-header .navbar-nav .nav-link:hover {
+    color: var(--gold);
+}
+
+/* Active link (class is set in the HTML, not JS) */
+.site-header .navbar-nav .nav-link.active {
+    color: var(--cream);
+}
+
+.site-header .navbar-nav .nav-link.active::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 0;
+    height: 1px;
+    background: var(--gold);
+}
+
+/* ---------- Services dropdown ---------- */
+.site-header .dropdown-toggle::after {
+    display: none;
+    /* remove bootstrap default arrow */
+}
+
+.dropdown-arrow {
+    font-size: 10px;
+    margin-left: 5px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+/* Arrow rotates when dropdown is open (laptop + mobile) */
+.dropdown-toggle[aria-expanded="true"] .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.site-header .dropdown-menu {
+    background: var(--green-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin-top: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.site-header .dropdown-item {
+    color: var(--cream);
+    font-size: 14px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.site-header .dropdown-item:hover,
+.site-header .dropdown-item:focus,
+.site-header .dropdown-item.active {
+    background: var(--gold);
+    color: var(--green);
+}
+
+/* Smooth dropdown animation (laptop only) */
+@media (min-width: 992px) {
+    .site-header .dropdown-menu {
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: all 0.3s ease;
+    }
+
+    .site-header .dropdown-menu.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Reserve button ---------- */
+.btn-contact {
+    background: var(--cream);
+    color: var(--green);
+    border: none;
+    border-radius: 50px;
+    padding: 10px 24px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-contact:hover {
+    background: var(--gold);
+    color: var(--green);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.btn-contact i {
+    margin-left: 6px;
+    font-size: 11px;
+    transition: transform 0.3s ease;
+}
+
+.btn-contact:hover i {
+    transform: translateX(4px);
+}
+
+/* ---------- Mobile toggler ---------- */
+.navbar-toggler {
+    border: 1px solid var(--border);
+    color: var(--cream);
+    font-size: 20px;
+    padding: 5px 13px;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+/* ---------- Mobile header ---------- */
+@media (max-width: 991.98px) {
+    .site-header .navbar-collapse {
+        background: var(--green-light);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-top: 14px;
+        padding: 16px;
+    }
+
+    .site-header .navbar-nav .nav-link {
+        padding: 10px 6px;
+    }
+
+    .site-header .navbar-nav .nav-link.active::before {
+        left: 6px;
+        right: auto;
+        width: 24px;
+    }
+
+    .site-header .dropdown-menu {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        margin-top: 0;
+        padding: 0 0 0 14px;
+    }
+}
+
+/* =========================================
+           HERO SECTION (black background + video background)
+        ========================================= */
+.hero {
+    position: relative;
+    background: var(--black);
+    min-height: calc(100vh - 160px);
+    display: flex;
+    align-items: center;
+    padding: 50px 0;
+    overflow: hidden;
+}
+
+/* soft golden glow on the right behind the video */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 5%;
+    width: 600px;
+    height: 600px;
+    transform: translateY(-50%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--gold) 14%, transparent) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+/* GREEN FADE on the left starting side of the hero */
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 35%;
+    /* was 55% - fade now stops much earlier */
+    height: 100%;
+    background:
+        linear-gradient(to right,
+            color-mix(in srgb, var(--gold) 80%, transparent) 0%,
+            color-mix(in srgb, var(--gold) 40%, transparent) 35%,
+            color-mix(in srgb, var(--gold) 12%, transparent) 70%,
+            transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 35%;
+    /* was 55% - fade now stops much earlier */
+    height: 100%;
+    background:
+        linear-gradient(to right,
+            color-mix(in srgb, var(--gold) 40%, transparent) 0%,
+            color-mix(in srgb, var(--gold) 20%, transparent) 35%,
+            color-mix(in srgb, var(--gold) 6%, transparent) 70%,
+            transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-tag {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    animation: fadeUp 0.8s ease both;
+}
+
+.hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--cream);
+    font-size: clamp(60px, 8vw, 130px);
+    line-height: 1;
+    margin-bottom: 16px;
+    letter-spacing: 10px;
+    animation: fadeUp 0.8s 0.15s ease both;
+}
+
+.hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--cream);
+    font-size: clamp(26px, 3vw, 50px);
+    letter-spacing: 5px;
+    line-height: 1.25;
+    margin-bottom: 30px;
+    animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.btn-hero {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--green);
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    animation: fadeUp 0.8s 0.45s ease both;
+}
+
+.btn-hero:hover {
+    background: var(--gold);
+    color: var(--green);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.btn-hero i {
+    margin-left: 8px;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.btn-hero:hover i {
+    transform: translateX(5px);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Video (hero background) ---------- */
+.hero-video-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    animation: fadeIn 1.2s 0.3s ease both;
+}
+
+.hero-video {
+    width: 100%;
+    height: 100%;
+    /* object-fit: cover; */
+    object-position: right center;
+    /* keeps the subject on the right, empty space on the left */
+    display: block;
+    background: var(--black);
+    /* hides any slight dark-grey from video compression */
+    mix-blend-mode: lighten;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ---------- Hero mobile ---------- */
+@media (max-width: 991.98px) {
+    .hero {
+        text-align: center;
+        min-height: auto;
+        padding: 40px 0 30px;
+        flex-direction: column;
+    }
+
+    .hero .container {
+        order: 1;
+        width: 100%;
+    }
+
+    /* on mobile the fade covers the top part where the text is */
+    .hero::after {
+        width: 100%;
+        height: 60%;
+        background: linear-gradient(to bottom,
+                var(--green-light) 0%,
+                color-mix(in srgb, var(--green-light) 40%, transparent) 50%,
+                transparent 100%);
+    }
+
+    /* on mobile the video goes below the text */
+    .hero-video-wrap {
+        position: relative;
+        inset: auto;
+        order: 2;
+        margin-top: 30px;
+        width: 100%;
+    }
+
+    .hero-video {
+        height: auto;
+        object-fit: contain;
+    }
+}
+
+/* =========================================
+           FEATURES STRIP (green)
+        ========================================= */
+.features {
+    position: relative;
+    background: var(--green);
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    overflow: hidden;
+}
+
+/* decorative leaves on both corners */
+.features .corner-leaf {
+    position: absolute;
+    bottom: -18px;
+    font-size: 80px;
+    color: var(--gold);
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.features .corner-leaf.left {
+    left: 10px;
+    transform: rotate(35deg);
+}
+
+.features .corner-leaf.right {
+    right: 10px;
+    transform: rotate(-35deg) scaleX(-1);
+}
+
+.feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--cream);
+    font-size: 13px;
+    font-weight: 400;
+    text-align: center;
+    padding: 6px 10px;
+    transition: transform 0.3s ease;
+}
+
+.feature-item i {
+    font-size: 24px;
+    color: var(--gold);
+    transition: transform 0.3s ease;
+}
+
+.feature-item:hover {
+    transform: translateY(-4px);
+}
+
+.feature-item:hover i {
+    transform: scale(1.15);
+}
+
+/* vertical dividers between items (laptop) */
+@media (min-width: 768px) {
+    .features .col-md-3:not(:last-child) {
+        border-right: 1px solid var(--border);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .features .col-6 {
+        margin-bottom: 14px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* < !--=================OUR STORY: STYLE=================--> */
+
+/* =========================================
+           OUR STORY SECTION
+        ========================================= */
+.story {
+    position: relative;
+    background: var(--cream);
+    padding: 80px 0 90px;
+    overflow: hidden;
+}
+
+/* dark green curved strip at the bottom */
+.story::after {
+    content: "";
+    position: absolute;
+    left: -10%;
+    bottom: -22px;
+    width: 120%;
+    height: 44px;
+    background: var(--green);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    z-index: 3;
+}
+
+/* faint decorative leaves on the left */
+.story-leaf {
+    position: absolute;
+    color: var(--green-light);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.story-leaf.leaf-a {
+    left: -20px;
+    top: 90px;
+    font-size: 90px;
+    transform: rotate(35deg);
+}
+
+.story-leaf.leaf-b {
+    left: 10px;
+    bottom: 40px;
+    font-size: 120px;
+    transform: rotate(-20deg);
+}
+
+.story .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* ---------- Content (left) ---------- */
+.story-content {
+    padding: 20px 0;
+}
+
+.story-tag {
+    color: var(--green-light);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.story-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--green);
+    font-size: clamp(38px, 4.5vw, 54px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.story-text {
+    color: var(--green-light);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.8;
+    max-width: 440px;
+    margin-bottom: 30px;
+}
+
+.btn-story {
+    display: inline-block;
+    background: var(--green);
+    color: var(--cream);
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-story:hover {
+    background: var(--green-light);
+    color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(12, 28, 20, 0.3);
+}
+
+.btn-story i {
+    margin-left: 8px;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.btn-story:hover i {
+    transform: translateX(5px);
+}
+
+/* ---------- Image (right) ---------- */
+.story-img-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    margin-top: 30px;
+}
+
+.story-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s ease;
+}
+
+.story-img-wrap:hover .story-img {
+    transform: scale(1.05);
+}
+
+/* Laptop: image sticks to the right edge of the screen, full height */
+@media (min-width: 992px) {
+    .story {
+        min-height: 440px;
+        display: flex;
+        align-items: center;
+    }
+
+    .story-img-wrap {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 52%;
+        margin-top: 0;
+        border-radius: 0;
+        /* soft faded left edge so the photo melts into the cream */
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 14%);
+        z-index: 1;
+    }
+}
+
+/* Mobile */
+@media (max-width: 991.98px) {
+    .story {
+        padding: 60px 0 70px;
+        text-align: center;
+    }
+
+    .story-text {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .story-img-wrap {
+        height: 300px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+/* < !--=================MENU HIGHLIGHTS: STYLE=================--> */
+
+/* =========================================
+           MENU HIGHLIGHTS SECTION
+        ========================================= */
+.menu-section {
+    position: relative;
+    background: var(--green);
+    padding: 90px 0 80px;
+    overflow: hidden;
+}
+
+/* soft golden glow behind the cards */
+.menu-section::before {
+    content: "";
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: 900px;
+    height: 500px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--gold) 10%, transparent) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+/* decorative leaves */
+.menu-leaf {
+    position: absolute;
+    color: var(--gold);
+    opacity: 0.12;
+    pointer-events: none;
+}
+
+.menu-leaf.leaf-a {
+    left: -15px;
+    top: 20px;
+    font-size: 110px;
+    transform: rotate(35deg);
+}
+
+.menu-leaf.leaf-b {
+    right: -10px;
+    bottom: 10px;
+    font-size: 120px;
+    transform: rotate(-30deg) scaleX(-1);
+}
+
+.menu-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* ---------- Heading ---------- */
+.menu-head {
+    text-align: center;
+    margin-bottom: 34px;
+}
+
+.menu-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.menu-tag::before,
+.menu-tag::after {
+    content: "";
+    width: 50px;
+    height: 1px;
+    background: var(--border);
+}
+
+.menu-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--cream);
+    font-size: clamp(36px, 4.5vw, 54px);
+    line-height: 1.1;
+}
+
+/* ---------- Tabs ---------- */
+.menu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.menu-tab {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 9px 26px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.menu-tab:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.menu-tab.active {
+    background: var(--cream);
+    border-color: var(--cream);
+    color: var(--green);
+    font-weight: 500;
+}
+
+/* ---------- Product cards ---------- */
+.menu-grid {
+    --bs-gutter-x: 22px;
+    --bs-gutter-y: 22px;
+}
+
+/* tab filter: hide + fade in */
+.menu-item.is-hidden {
+    display: none;
+}
+
+.menu-item.is-showing {
+    animation: menuFade 0.45s ease both;
+}
+
+@keyframes menuFade {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.menu-card {
+    position: relative;
+    height: 290px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--green-light);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.menu-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s ease;
+}
+
+/* dark info bar at the bottom of the card */
+.menu-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 14px 10px 16px;
+    text-align: center;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.55) 70%, transparent 100%);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.menu-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    color: var(--cream);
+    font-size: 22px;
+    line-height: 1.2;
+    margin-bottom: 2px;
+}
+
+.menu-price {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.menu-card:hover img {
+    transform: scale(1.08);
+}
+
+/* ---------- View full menu button ---------- */
+.menu-btn-wrap {
+    text-align: center;
+    margin-top: 46px;
+}
+
+.btn-menu {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--green);
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-menu:hover {
+    background: var(--gold);
+    color: var(--green);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.btn-menu i {
+    margin-left: 8px;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.btn-menu:hover i {
+    transform: translateX(5px);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 991.98px) {
+    .menu-section {
+        padding: 70px 0 60px;
+    }
+
+    .menu-card {
+        height: 250px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .menu-grid {
+        --bs-gutter-x: 12px;
+        --bs-gutter-y: 12px;
+    }
+
+    .menu-card {
+        height: 210px;
+    }
+
+    .menu-name {
+        font-size: 18px;
+    }
+
+    .menu-tab {
+        padding: 8px 18px;
+    }
+
+    .menu-tag::before,
+    .menu-tag::after {
+        width: 24px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* < !--=================PRODUCTS / PACKAGING: STYLE=================--> */
+
+/* =========================================
+       OUR PRODUCTS (PACKAGING) SECTION
+    ========================================= */
+.pack {
+    position: relative;
+    background: var(--cream);
+    overflow: hidden;
+}
+
+/* ---------- Image (left, melts into the cream) ---------- */
+.pack-img-wrap {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+}
+
+.pack-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.8s ease;
+}
+
+.pack-img-wrap:hover .pack-img {
+    transform: scale(1.05);
+}
+
+/* ---------- Decorative leaves / pine branch (right) ---------- */
+.pack-leaf {
+    position: absolute;
+    color: var(--green-light);
+    opacity: 0.13;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.pack-leaf.leaf-a {
+    right: 20px;
+    top: 20px;
+    font-size: 90px;
+    transform: rotate(40deg);
+}
+
+.pack-leaf.leaf-b {
+    right: 70px;
+    top: 110px;
+    font-size: 70px;
+    transform: rotate(-25deg) scaleX(-1);
+}
+
+.pack-leaf.leaf-c {
+    right: -10px;
+    bottom: 20px;
+    font-size: 130px;
+    transform: rotate(-35deg);
+}
+
+/* ---------- Content (right) ---------- */
+.pack .container {
+    position: relative;
+    z-index: 2;
+}
+
+.pack-content {
+    padding: 50px 0 60px;
+    text-align: center;
+}
+
+.pack-tag {
+    color: var(--green-light);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.pack-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--green);
+    font-size: clamp(36px, 4.2vw, 52px);
+    line-height: 1.12;
+    margin-bottom: 20px;
+}
+
+.pack-text {
+    color: var(--green-light);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.8;
+    max-width: 420px;
+    margin: 0 auto 30px;
+}
+
+.btn-pack {
+    display: inline-block;
+    background: var(--green);
+    color: var(--cream);
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-pack:hover {
+    background: var(--green-light);
+    color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(12, 28, 20, 0.3);
+}
+
+.btn-pack i {
+    margin-left: 8px;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.btn-pack:hover i {
+    transform: translateX(5px);
+}
+
+/* ---------- Laptop: image on the left edge, full height ---------- */
+@media (min-width: 992px) {
+    .pack {
+        min-height: 460px;
+        display: flex;
+        align-items: center;
+    }
+
+    .pack-img-wrap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 56%;
+        height: auto;
+        /* soft faded right edge so the photo melts into the cream */
+        -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 16%);
+        mask-image: linear-gradient(to left, transparent 0%, #000 16%);
+        z-index: 1;
+    }
+
+    .pack-content {
+        text-align: left;
+        padding: 20px 0;
+    }
+
+    .pack-text {
+        margin-left: 0;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* < !--=================THE CAFÉ: STYLE=================--> */
+
+/* =========================================
+           THE CAFÉ SECTION
+        ========================================= */
+.cafe {
+    position: relative;
+    background: var(--green);
+    overflow: hidden;
+}
+
+/* ---------- Image (right, melts into the dark green) ---------- */
+.cafe-img-wrap {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+}
+
+.cafe-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.8s ease;
+}
+
+.cafe-img-wrap:hover .cafe-img {
+    transform: scale(1.05);
+}
+
+/* ---------- Decorative leaves (bottom left) ---------- */
+.cafe-leaf {
+    position: absolute;
+    color: var(--gold);
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cafe-leaf.leaf-a {
+    left: 10px;
+    bottom: -10px;
+    font-size: 130px;
+    transform: rotate(30deg) scaleX(-1);
+}
+
+.cafe-leaf.leaf-b {
+    left: 120px;
+    bottom: -20px;
+    font-size: 80px;
+    transform: rotate(-15deg);
+}
+
+/* ---------- Content (left) ---------- */
+.cafe .container {
+    position: relative;
+    z-index: 2;
+}
+
+.cafe-content {
+    padding: 50px 0 60px;
+    text-align: center;
+}
+
+.cafe-tag {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.cafe-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--cream);
+    font-size: clamp(36px, 4.2vw, 52px);
+    line-height: 1.12;
+    margin-bottom: 20px;
+}
+
+.cafe-text {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 420px;
+    margin: 0 auto 30px;
+}
+
+/* outline button */
+.btn-cafe {
+    display: inline-block;
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+    padding: 13px 30px;
+    font-size: 14px;
+    font-weight: 400;
+    transition: all 0.3s ease;
+}
+
+.btn-cafe:hover {
+    background: var(--gold);
+    color: var(--green);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.btn-cafe i {
+    margin-left: 8px;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.btn-cafe:hover i {
+    transform: translateX(5px);
+}
+
+/* ---------- Laptop: image on the right edge, full height ---------- */
+@media (min-width: 992px) {
+    .cafe {
+        min-height: 440px;
+        display: flex;
+        align-items: center;
+    }
+
+    .cafe-img-wrap {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 60%;
+        height: auto;
+        /* soft faded left edge so the photo melts into the green */
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 22%);
+        z-index: 1;
+    }
+
+    .cafe-content {
+        text-align: left;
+        padding: 20px 0;
+    }
+
+    .cafe-text {
+        margin-left: 0;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* < !--=================TESTIMONIALS+FAQ: STYLE=================--> */
+
+/* =========================================
+       TESTIMONIALS + FAQ SECTION (cream)
+    ========================================= */
+.tf {
+    position: relative;
+    background: var(--cream);
+    padding: 90px 0;
+    overflow: hidden;
+}
+
+/* soft golden glow */
+.tf::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 25%;
+    width: 700px;
+    height: 700px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--gold) 22%, transparent) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+/* decorative leaf */
+.tf-leaf {
+    position: absolute;
+    right: -15px;
+    bottom: -20px;
+    font-size: 130px;
+    color: var(--green-light);
+    opacity: 0.1;
+    transform: rotate(-30deg) scaleX(-1);
+    pointer-events: none;
+}
+
+.tf .container {
+    position: relative;
+    z-index: 2;
+}
+
+.tf-tag {
+    color: var(--green-light);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.tf-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--green);
+    font-size: clamp(34px, 4vw, 48px);
+    line-height: 1.1;
+    margin-bottom: 30px;
+}
+
+/* ---------- Testimonials (left) ---------- */
+.testi-card {
+    position: relative;
+    background: color-mix(in srgb, var(--green) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--green) 18%, transparent);
+    border-radius: 18px;
+    padding: 36px 34px 30px;
+    min-height: 290px;
+}
+
+.testi-quote-icon {
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    font-size: 38px;
+    color: var(--green);
+    opacity: 0.12;
+}
+
+.testi-stars {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+}
+
+.testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--green);
+    font-size: 23px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+    min-height: 105px;
+}
+
+.testi-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.testi-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.testi-name {
+    color: var(--green);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.testi-role {
+    color: var(--green-light);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* controls: arrows + dots */
+.testi-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 22px;
+}
+
+.testi-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.testi-dots button {
+    width: 8px;
+    height: 8px;
+    border-radius: 50px;
+    border: none;
+    padding: 0;
+    background: color-mix(in srgb, var(--green) 25%, transparent);
+    opacity: 1;
+    transition: all 0.3s ease;
+}
+
+.testi-dots button.active {
+    width: 26px;
+    background: var(--green);
+}
+
+.testi-arrows {
+    display: flex;
+    gap: 10px;
+}
+
+.testi-arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
+    color: var(--green);
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.testi-arrow:hover {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--cream);
+}
+
+/* ---------- FAQ (right) ---------- */
+.faq-item {
+    background: color-mix(in srgb, var(--green) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--green) 18%, transparent);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.faq-item:has(.faq-btn:not(.collapsed)) {
+    border-color: var(--green);
+}
+
+.faq-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    padding: 18px 22px;
+    color: var(--green);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.faq-btn:hover {
+    color: var(--green-light);
+}
+
+.faq-btn i {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--green);
+    transition: transform 0.4s ease, background 0.3s ease, color 0.3s ease;
+}
+
+/* plus turns into a cross when open */
+.faq-btn:not(.collapsed) i {
+    transform: rotate(45deg);
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--cream);
+}
+
+.faq-answer {
+    padding: 0 22px 20px;
+    color: var(--green-light);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.75;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 991.98px) {
+    .tf {
+        padding: 70px 0;
+    }
+
+    .tf-title {
+        margin-bottom: 24px;
+    }
+
+    .tf-faq-col {
+        margin-top: 50px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .testi-card {
+        padding: 30px 22px 24px;
+    }
+
+    .testi-text {
+        font-size: 20px;
+        min-height: 150px;
+    }
+
+    .faq-btn {
+        font-size: 18px;
+        padding: 16px 18px;
+    }
+
+    .faq-answer {
+        padding: 0 18px 18px;
+    }
+}
+
+
+
+
+/* < !--=================FOOTER: STYLE=================--> */
+
+/* =========================================
+       FOOTER
+    ========================================= */
+.site-footer {
+    position: relative;
+    background: var(--green);
+    border-top: 1px solid var(--border);
+    padding-top: 80px;
+    overflow: hidden;
+}
+
+/* soft golden glow */
+.site-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 600px;
+    height: 400px;
+    transform: translateY(-40%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--gold) 8%, transparent) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+/* decorative leaf */
+.footer-leaf {
+    position: absolute;
+    right: -15px;
+    bottom: 40px;
+    font-size: 130px;
+    color: var(--gold);
+    opacity: 0.09;
+    transform: rotate(-30deg) scaleX(-1);
+    pointer-events: none;
+}
+
+.site-footer .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* ---------- Brand column ---------- */
+.footer-logo {
+    height: 64px;
+    width: auto;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.footer-about {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 320px;
+    margin-bottom: 24px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 10px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--green);
+    transform: translateY(-3px);
+}
+
+/* ---------- Link columns ---------- */
+.footer-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    color: var(--cream);
+    font-size: 24px;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.footer-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 34px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 11px;
+}
+
+.footer-links a {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 300;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+    transform: translateX(5px);
+}
+
+/* ---------- Contact list ---------- */
+.footer-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.footer-contact i {
+    color: var(--gold);
+    font-size: 14px;
+    width: 16px;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.footer-contact a {
+    color: var(--text);
+    transition: color 0.3s ease;
+}
+
+.footer-contact a:hover {
+    color: var(--gold);
+}
+
+/* ---------- Bottom bar ---------- */
+.footer-bottom {
+    margin-top: 60px;
+    border-top: 1px solid var(--border);
+    padding: 22px 0;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text);
+}
+
+.footer-bottom .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-bottom a {
+    color: var(--gold);
+    transition: color 0.3s ease;
+}
+
+.footer-bottom a:hover {
+    color: var(--cream);
+}
+
+.footer-bottom .legal a {
+    margin-left: 18px;
+    color: var(--text);
+}
+
+.footer-bottom .legal a:hover {
+    color: var(--gold);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 991.98px) {
+    .site-footer {
+        padding-top: 60px;
+    }
+
+    .footer-col {
+        margin-bottom: 38px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .footer-bottom .container {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .footer-bottom .legal a {
+        margin: 0 9px;
+    }
+}
+
+
+
+
+/* =========================================
+           OUR MENU - HERO
+           (all classes start with our-menu- so nothing else on the site is touched)
+        ========================================= */
+.our-menu-hero {
+    --our-menu-hero-height: 270px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: var(--our-menu-hero-height);
+    padding: 50px 0;
+    background: var(--green);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+}
+
+/* banner photo (paste your own image at assets/img/our-menu-banner.jpg) */
+.our-menu-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.our-menu-hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    display: block;
+}
+
+/* dark green fade on the left so the text is always readable */
+.our-menu-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to right,
+            var(--green) 0%,
+            color-mix(in srgb, var(--green) 80%, transparent) 30%,
+            color-mix(in srgb, var(--green) 25%, transparent) 60%,
+            transparent 85%);
+}
+
+.our-menu-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* ---------- Breadcrumb ---------- */
+.our-menu-crumbs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    animation: our-menu-fade-up 0.8s ease both;
+}
+
+.our-menu-crumbs a {
+    color: var(--cream);
+    transition: color 0.3s ease;
+}
+
+.our-menu-crumbs a:hover {
+    color: var(--gold);
+}
+
+.our-menu-crumbs i {
+    font-size: 9px;
+    color: var(--cream);
+}
+
+.our-menu-crumbs span {
+    color: var(--gold);
+}
+
+/* ---------- Title + subtitle ---------- */
+.our-menu-hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--cream);
+    font-size: clamp(54px, 7vw, 96px);
+    line-height: 1.05;
+    margin-bottom: 10px;
+    animation: our-menu-fade-up 0.8s 0.15s ease both;
+}
+
+.our-menu-hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--cream);
+    font-size: clamp(20px, 2.4vw, 34px);
+    line-height: 1.3;
+    margin-bottom: 22px;
+    animation: our-menu-fade-up 0.8s 0.3s ease both;
+}
+
+/* line - leaf - line */
+.our-menu-hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 460px;
+    animation: our-menu-fade-up 0.8s 0.45s ease both;
+}
+
+.our-menu-hero-divider::before,
+.our-menu-hero-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.7;
+}
+
+.our-menu-hero-divider i {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 14px;
+}
+
+@keyframes our-menu-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Hero: phone / tablet ---------- */
+@media (max-width: 991.98px) {
+    .our-menu-hero {
+        --our-menu-hero-height: 230px;
+        padding: 44px 0;
+    }
+
+    .our-menu-hero-bg img {
+        object-position: 72% center;
+    }
+
+    /* stronger fade because the text covers more of the picture */
+    .our-menu-hero::after {
+        background: linear-gradient(to right,
+                var(--green) 0%,
+                color-mix(in srgb, var(--green) 85%, transparent) 45%,
+                color-mix(in srgb, var(--green) 45%, transparent) 100%);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .our-menu-hero {
+        --our-menu-hero-height: 210px;
+        padding: 36px 0;
+    }
+
+    .our-menu-hero-divider {
+        max-width: 280px;
+    }
+}
+
+
+
+
+
+
+/* =========================================
+           OUR LOCATION - HERO
+           (all classes start with our-location- so nothing else on the site is touched)
+        ========================================= */
+.our-location-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 440px;
+    padding: 70px 0 120px;
+    background: var(--green);
+    overflow: hidden;
+}
+
+/* cafe front photo on the right */
+.our-location-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.our-location-hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    display: block;
+}
+
+/* dark green fade on the left so the text is readable */
+.our-location-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to right,
+            var(--green) 0%,
+            color-mix(in srgb, var(--green) 90%, transparent) 30%,
+            color-mix(in srgb, var(--green) 35%, transparent) 55%,
+            transparent 75%);
+}
+
+.our-location-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.our-location-hero-tag {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 8px;
+    color: var(--cream);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    animation: our-location-fade-up 0.8s ease both;
+}
+
+.our-location-hero-tag::after {
+    content: "";
+    width: 110px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.7;
+}
+
+.our-location-hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    color: var(--cream);
+    font-size: clamp(52px, 7vw, 92px);
+    line-height: 1.05;
+    margin-bottom: 18px;
+    animation: our-location-fade-up 0.8s 0.15s ease both;
+}
+
+.our-location-hero-text {
+    color: var(--cream);
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 28px;
+    animation: our-location-fade-up 0.8s 0.3s ease both;
+}
+
+.our-location-hero-btn {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--green);
+    border: none;
+    border-radius: 50px;
+    padding: 14px 34px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    animation: our-location-fade-up 0.8s 0.45s ease both;
+}
+
+.our-location-hero-btn:hover {
+    background: var(--gold);
+    color: var(--green);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--black) 50%, transparent);
+}
+
+.our-location-hero-btn i {
+    margin-left: 8px;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.our-location-hero-btn:hover i {
+    transform: translateY(3px);
+}
+
+@keyframes our-location-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Hero: tablet + phone ---------- */
+@media (max-width: 991.98px) {
+    .our-location-hero {
+        min-height: 380px;
+        padding: 56px 0 100px;
+    }
+
+    .our-location-hero-bg img {
+        object-position: 70% center;
+    }
+
+    .our-location-hero::after {
+        background: linear-gradient(to right,
+                var(--green) 0%,
+                color-mix(in srgb, var(--green) 85%, transparent) 50%,
+                color-mix(in srgb, var(--green) 50%, transparent) 100%);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .our-location-hero {
+        min-height: 340px;
+        padding: 44px 0 90px;
+    }
+
+    .our-location-hero-tag {
+        letter-spacing: 4px;
+        font-size: 12px;
+    }
+
+    .our-location-hero-tag::after {
+        width: 60px;
+    }
+
+    .our-location-hero-text {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .our-location-hero-tag,
+    .our-location-hero-title,
+    .our-location-hero-text,
+    .our-location-hero-btn {
+        animation: none;
+    }
+}

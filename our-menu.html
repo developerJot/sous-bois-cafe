@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu | Sous-Bois | Pâtisserie & Café</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./assets/style.css">
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         HEADER SECTION (sticky)
+    ========================================= -->
+    <header class="site-header" id="siteHeader">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+
+                <!-- Logo image (add your logo at images/logo.png) -->
+                <a class="navbar-brand" href="index.html">
+                    <img src="./assets/img/logo.png" alt="Sous-Bois Logo" class="logo-img">
+                </a>
+
+                <!-- Mobile toggle button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <!-- Navigation + reserve button -->
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-lg-auto align-items-lg-center">
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">Home</a>
+                        </li>
+
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="./about.html">About</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="./our-menu.html">Our Menu</a>
+                        </li>
+                        <!-- Services dropdown (laptop + mobile) -->
+                        <!-- <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Services
+                                <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="service-one.html">Service One</a></li>
+                                <li><a class="dropdown-item" href="service-two.html">Service Two</a></li>
+                                <li><a class="dropdown-item" href="service-three.html">Service Three</a></li>
+                            </ul>
+                        </li> -->
+
+
+
+                        <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                            <a class="btn btn-contact" href="./visit-us.html">
+                                Visit-Our-Shop <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- =========================================
+         OUR MENU: HERO (SECTION)
+    ========================================= -->
+    <section class="our-menu-hero" id="our-menu-hero">
+
+        <!-- Banner photo on the right (add your image at assets/img/our-menu-banner.jpg) -->
+        <div class="our-menu-hero-bg">
+            <!-- TEMP internet image. Replace with ./assets/img/our-menu-banner.jpg -->
+            <img src="./assets/img/hero-all-image.png"
+                alt="Sous-Bois cup of cappuccino with croissants and coffee beans">
+        </div>
+
+        <div class="container">
+            <nav class="our-menu-crumbs" aria-label="Breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span>Our Menu</span>
+            </nav>
+
+            <h1 class="our-menu-hero-title">Our Menu</h1>
+            <p class="our-menu-hero-sub">A blend of great taste and nature’s charm.</p>
+
+            <div class="our-menu-hero-divider">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- =========================================
+         OUR MENU: SIDEBAR + PRODUCTS (STYLE)
+    ========================================= -->
+    <style>
+        /* =========================================
+           OUR MENU - SIDEBAR + PRODUCTS
+        ========================================= */
+        .our-menu-main {
+            --our-menu-card-media-height: 185px;
+            --our-menu-gap: 22px;
+            position: relative;
+            background: var(--cream);
+            padding: 60px 0 90px;
+            overflow: hidden;
+        }
+
+        /* dark green curved strip at the bottom (same as the home page) */
+        .our-menu-main::after {
+            content: "";
+            position: absolute;
+            left: -10%;
+            bottom: -22px;
+            width: 120%;
+            height: 44px;
+            background: var(--green);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            z-index: 3;
+        }
+
+        /* soft golden glow */
+        .our-menu-main::before {
+            content: "";
+            position: absolute;
+            top: 30%;
+            left: 60%;
+            width: 800px;
+            height: 600px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, color-mix(in srgb, var(--gold) 20%, transparent) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .our-menu-main .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* decorative leaves */
+        .our-menu-leaf {
+            position: absolute;
+            color: var(--green-light);
+            opacity: 0.11;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .our-menu-leaf.leaf-a {
+            left: -20px;
+            top: 30px;
+            font-size: 110px;
+            transform: rotate(35deg);
+        }
+
+        .our-menu-leaf.leaf-b {
+            left: -10px;
+            bottom: 80px;
+            font-size: 130px;
+            transform: rotate(-25deg);
+        }
+
+        .our-menu-leaf.leaf-c {
+            right: -15px;
+            top: 140px;
+            font-size: 100px;
+            transform: rotate(-35deg) scaleX(-1);
+        }
+
+        .our-menu-leaf.leaf-d {
+            right: -10px;
+            bottom: 60px;
+            font-size: 120px;
+            transform: rotate(30deg) scaleX(-1);
+        }
+
+        /* ---------- Sidebar ---------- */
+        .our-menu-side {
+            background: var(--green);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 12px;
+            box-shadow: 0 20px 40px color-mix(in srgb, var(--green) 30%, transparent);
+        }
+
+        /* sticky on laptop so it follows the scroll */
+        @media (min-width: 992px) {
+            .our-menu-side {
+                position: sticky;
+                top: 104px;
+            }
+        }
+
+        .our-menu-side-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 12px 18px;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            font-size: 30px;
+            line-height: 1.1;
+            color: var(--cream);
+        }
+
+        .our-menu-side-head i {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            color: var(--gold);
+            font-size: 16px;
+        }
+
+        .our-menu-cat-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .our-menu-cat {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 14px;
+            color: var(--cream);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            font-size: 21px;
+            line-height: 1.2;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        }
+
+        .our-menu-cat-list li:last-child .our-menu-cat {
+            border-bottom-color: transparent;
+        }
+
+        .our-menu-cat:hover {
+            color: var(--gold);
+        }
+
+        .our-menu-cat-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .our-menu-cat-count {
+            min-width: 32px;
+            height: 32px;
+            padding: 0 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50px;
+            background: color-mix(in srgb, var(--gold) 28%, transparent);
+            color: var(--cream);
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .our-menu-cat-arrow {
+            display: none;
+            font-size: 11px;
+        }
+
+        /* selected category */
+        .our-menu-cat.is-active {
+            background: var(--cream);
+            border-bottom-color: transparent;
+            color: var(--green);
+        }
+
+        .our-menu-cat.is-active .our-menu-cat-count {
+            background: var(--gold);
+            color: var(--green);
+        }
+
+        .our-menu-cat.is-active .our-menu-cat-arrow {
+            display: inline-block;
+        }
+
+        /* hide the border of the item above the active one */
+        .our-menu-cat-list li:has(+ li .our-menu-cat.is-active) .our-menu-cat {
+            border-bottom-color: transparent;
+        }
+
+        /* ---------- Toolbar (count + sort) ---------- */
+        .our-menu-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+            scroll-margin-top: 110px;
+        }
+
+        .our-menu-showing {
+            margin: 0;
+            color: var(--green);
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .our-menu-sort {
+            position: relative;
+        }
+
+        .our-menu-sort select {
+            appearance: none;
+            -webkit-appearance: none;
+            background: transparent;
+            border: 1px solid var(--gold);
+            border-radius: 50px;
+            padding: 10px 42px 10px 20px;
+            color: var(--green);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .our-menu-sort select:hover,
+        .our-menu-sort select:focus {
+            background: color-mix(in srgb, var(--gold) 18%, transparent);
+            outline: none;
+        }
+
+        .our-menu-sort i {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 10px;
+            color: var(--green);
+            pointer-events: none;
+        }
+
+        /* ---------- Product grid ---------- */
+        .our-menu-grid {
+            --bs-gutter-x: var(--our-menu-gap);
+            --bs-gutter-y: var(--our-menu-gap);
+        }
+
+        .our-menu-card {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: var(--green);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            animation: our-menu-card-in 0.5s ease both;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .our-menu-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px color-mix(in srgb, var(--green) 40%, transparent);
+        }
+
+        .our-menu-card-media {
+            position: relative;
+            height: var(--our-menu-card-media-height);
+            background: var(--green-light);
+            overflow: hidden;
+        }
+
+        /* shows only when the photo is not added yet */
+        .our-menu-card-ph {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            color: var(--gold);
+            opacity: 0.5;
+        }
+
+        .our-menu-card-media img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .our-menu-card:hover .our-menu-card-media img {
+            transform: scale(1.08);
+        }
+
+        .our-menu-card-info {
+            padding: 12px 10px 14px;
+            text-align: center;
+            background: linear-gradient(to bottom, var(--green-light) 0%, var(--green) 100%);
+        }
+
+        .our-menu-card-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 20px;
+            line-height: 1.2;
+            color: var(--cream);
+            margin: 0 0 2px;
+        }
+
+        .our-menu-card-price {
+            color: var(--gold);
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes our-menu-card-in {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .our-menu-item.is-hidden {
+            display: none;
+        }
+
+        /* ---------- Pagination ---------- */
+        .our-menu-pager-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .our-menu-pager {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: color-mix(in srgb, var(--gold) 28%, transparent);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+        }
+
+        .our-menu-pager button {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 50%;
+            color: var(--green);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .our-menu-pager button.our-menu-page-num {
+            border-color: var(--gold);
+        }
+
+        .our-menu-pager button:hover:not(:disabled) {
+            background: var(--green);
+            border-color: var(--green);
+            color: var(--cream);
+        }
+
+        .our-menu-pager button.is-active {
+            background: var(--green);
+            border-color: var(--green);
+            color: var(--cream);
+        }
+
+        .our-menu-pager button:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        /* ---------- Tablet + phone ---------- */
+        @media (max-width: 991.98px) {
+            .our-menu-main {
+                --our-menu-card-media-height: 170px;
+                padding: 40px 0 70px;
+            }
+
+            .our-menu-side {
+                margin-bottom: 30px;
+                padding: 12px 12px 14px;
+            }
+
+            .our-menu-side-head {
+                font-size: 26px;
+                padding: 6px 6px 14px;
+            }
+
+            /* categories become a swipe row of pills */
+            .our-menu-cat-list {
+                display: flex;
+                gap: 8px;
+                overflow-x: auto;
+                padding-bottom: 4px;
+                scrollbar-width: none;
+            }
+
+            .our-menu-cat-list::-webkit-scrollbar {
+                display: none;
+            }
+
+            .our-menu-cat-list li {
+                flex: 0 0 auto;
+            }
+
+            .our-menu-cat {
+                width: auto;
+                border: 1px solid var(--border);
+                border-radius: 50px;
+                padding: 9px 12px 9px 18px;
+                font-size: 18px;
+                white-space: nowrap;
+            }
+
+            .our-menu-cat-list li:last-child .our-menu-cat,
+            .our-menu-cat-list li:has(+ li .our-menu-cat.is-active) .our-menu-cat {
+                border-bottom-color: var(--border);
+            }
+
+            .our-menu-cat.is-active {
+                border-color: var(--cream);
+            }
+
+            .our-menu-cat.is-active .our-menu-cat-arrow {
+                display: none;
+            }
+
+            .our-menu-cat-count {
+                min-width: 26px;
+                height: 26px;
+                font-size: 11px;
+            }
+
+            .our-menu-leaf.leaf-c,
+            .our-menu-leaf.leaf-d {
+                display: none;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .our-menu-main {
+                --our-menu-card-media-height: 140px;
+                --our-menu-gap: 12px;
+                padding: 30px 0 60px;
+            }
+
+            .our-menu-toolbar {
+                margin-bottom: 16px;
+            }
+
+            .our-menu-showing {
+                font-size: 14px;
+            }
+
+            .our-menu-card-name {
+                font-size: 17px;
+            }
+
+            .our-menu-card-price {
+                font-size: 14px;
+            }
+
+            .our-menu-pager-wrap {
+                margin-top: 30px;
+            }
+        }
+
+        /* respect people who turn animations off */
+        @media (prefers-reduced-motion: reduce) {
+
+            .our-menu-card,
+            .our-menu-crumbs,
+            .our-menu-hero-title,
+            .our-menu-hero-sub,
+            .our-menu-hero-divider {
+                animation: none;
+            }
+        }
+    </style>
+
+    <!-- =========================================
+         OUR MENU: SIDEBAR + PRODUCTS (SECTION)
+    ========================================= -->
+    <section class="our-menu-main" id="our-menu-products">
+
+        <!-- decorative leaves -->
+        <i class="fa-solid fa-leaf our-menu-leaf leaf-a"></i>
+        <i class="fa-solid fa-leaf our-menu-leaf leaf-b"></i>
+        <i class="fa-solid fa-leaf our-menu-leaf leaf-c"></i>
+        <i class="fa-solid fa-leaf our-menu-leaf leaf-d"></i>
+
+        <div class="container">
+            <div class="row align-items-start">
+
+                <!-- Left: categories -->
+                <div class="col-lg-3">
+                    <aside class="our-menu-side">
+                        <div class="our-menu-side-head">
+                            <i class="fa-solid fa-leaf"></i>
+                            <span>Categories</span>
+                        </div>
+
+                        <ul class="our-menu-cat-list" id="ourMenuCats">
+                            <li>
+                                <button type="button" class="our-menu-cat is-active" data-cat="drinks">
+                                    <span>Drinks</span>
+                                    <span class="our-menu-cat-meta">
+                                        <span class="our-menu-cat-count">12</span>
+                                        <i class="fa-solid fa-chevron-right our-menu-cat-arrow"></i>
+                                    </span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="our-menu-cat" data-cat="pastries">
+                                    <span>Pastries</span>
+                                    <span class="our-menu-cat-meta">
+                                        <span class="our-menu-cat-count">08</span>
+                                        <i class="fa-solid fa-chevron-right our-menu-cat-arrow"></i>
+                                    </span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="our-menu-cat" data-cat="cakes">
+                                    <span>Cakes</span>
+                                    <span class="our-menu-cat-meta">
+                                        <span class="our-menu-cat-count">10</span>
+                                        <i class="fa-solid fa-chevron-right our-menu-cat-arrow"></i>
+                                    </span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="our-menu-cat" data-cat="cookies">
+                                    <span>Cookies</span>
+                                    <span class="our-menu-cat-meta">
+                                        <span class="our-menu-cat-count">06</span>
+                                        <i class="fa-solid fa-chevron-right our-menu-cat-arrow"></i>
+                                    </span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="our-menu-cat" data-cat="tea">
+                                    <span>Tea Selection</span>
+                                    <span class="our-menu-cat-meta">
+                                        <span class="our-menu-cat-count">07</span>
+                                        <i class="fa-solid fa-chevron-right our-menu-cat-arrow"></i>
+                                    </span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="our-menu-cat" data-cat="specials">
+                                    <span>Specials</span>
+                                    <span class="our-menu-cat-meta">
+                                        <span class="our-menu-cat-count">05</span>
+                                        <i class="fa-solid fa-chevron-right our-menu-cat-arrow"></i>
+                                    </span>
+                                </button>
+                            </li>
+                        </ul>
+                    </aside>
+                </div>
+
+                <!-- Right: toolbar + products + pagination -->
+                <div class="col-lg-9">
+
+                    <div class="our-menu-toolbar" id="ourMenuTop">
+                        <p class="our-menu-showing" id="ourMenuShowing">Showing 1–8 of 12 Items</p>
+
+                        <div class="our-menu-sort">
+                            <select id="ourMenuSort" aria-label="Sort products">
+                                <option value="popularity">Sort by: Popularity</option>
+                                <option value="low">Sort by: Price, low to high</option>
+                                <option value="high">Sort by: Price, high to low</option>
+                                <option value="az">Sort by: Name, A to Z</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <!-- All products are written here in HTML. data-category = sidebar category, data-price / data-name / data-order are used by the sort + page script -->
+                    <div class="row our-menu-grid" id="ourMenuGrid">
+                        <!-- ===== DRINKS (12) ===== -->
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="drinks" data-name="Iced Coffee"
+                            data-price="4.50" data-order="1">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80"
+                                        alt="Iced Coffee" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Iced Coffee</h3>
+                                    <span class="our-menu-card-price">$4.50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="drinks" data-name="Cappuccino"
+                            data-price="4.50" data-order="2">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+                                        alt="Cappuccino" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Cappuccino</h3>
+                                    <span class="our-menu-card-price">$4.50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="drinks" data-name="Caramel Macchiato"
+                            data-price="5.50" data-order="3">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+                                        alt="Caramel Macchiato" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Caramel Macchiato</h3>
+                                    <span class="our-menu-card-price">$5.50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="drinks" data-name="Cold Brew"
+                            data-price="5.00" data-order="4">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80"
+                                        alt="Cold Brew" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Cold Brew</h3>
+                                    <span class="our-menu-card-price">$5.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="drinks" data-name="Matcha Latte"
+                            data-price="5.00" data-order="5">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+                                        alt="Matcha Latte" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Matcha Latte</h3>
+                                    <span class="our-menu-card-price">$5.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="drinks" data-name="Hot Chocolate"
+                            data-price="4.50" data-order="6">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+                                        alt="Hot Chocolate" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Hot Chocolate</h3>
+                                    <span class="our-menu-card-price">$4.50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="drinks" data-name="Herbal Tea"
+                            data-price="3.50" data-order="7">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80"
+                                        alt="Herbal Tea" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Herbal Tea</h3>
+                                    <span class="our-menu-card-price">$3.50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="drinks" data-name="French Press"
+                            data-price="6.00" data-order="8">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+                                        alt="French Press" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">French Press</h3>
+                                    <span class="our-menu-card-price">$6.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="drinks" data-name="Espresso"
+                            data-price="3.00" data-order="9">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+                                        alt="Espresso" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Espresso</h3>
+                                    <span class="our-menu-card-price">$3.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="drinks" data-name="Flat White"
+                            data-price="4.80" data-order="10">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80"
+                                        alt="Flat White" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Flat White</h3>
+                                    <span class="our-menu-card-price">$4.80</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="drinks" data-name="Iced Latte"
+                            data-price="4.80" data-order="11">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+                                        alt="Iced Latte" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Iced Latte</h3>
+                                    <span class="our-menu-card-price">$4.80</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="drinks" data-name="Mocha"
+                            data-price="5.20" data-order="12">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+                                        alt="Mocha" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Mocha</h3>
+                                    <span class="our-menu-card-price">$5.20</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ===== PASTRIES (8) ===== -->
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="pastries" data-name="Butter Croissant"
+                            data-price="3.90" data-order="1">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"
+                                        alt="Butter Croissant" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Butter Croissant</h3>
+                                    <span class="our-menu-card-price">$3.90</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="pastries" data-name="Pain au Chocolat"
+                            data-price="4.20" data-order="2">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"
+                                        alt="Pain au Chocolat" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Pain au Chocolat</h3>
+                                    <span class="our-menu-card-price">$4.20</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="pastries" data-name="Almond Croissant"
+                            data-price="4.80" data-order="3">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"
+                                        alt="Almond Croissant" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Almond Croissant</h3>
+                                    <span class="our-menu-card-price">$4.80</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="pastries" data-name="Apple Danish"
+                            data-price="4.50" data-order="4">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"
+                                        alt="Apple Danish" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Apple Danish</h3>
+                                    <span class="our-menu-card-price">$4.50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="pastries" data-name="Cinnamon Roll"
+                            data-price="4.60" data-order="5">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"
+                                        alt="Cinnamon Roll" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Cinnamon Roll</h3>
+                                    <span class="our-menu-card-price">$4.60</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="pastries" data-name="Éclair"
+                            data-price="5.20" data-order="6">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"
+                                        alt="Éclair" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Éclair</h3>
+                                    <span class="our-menu-card-price">$5.20</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="pastries" data-name="Brioche"
+                            data-price="3.80" data-order="7">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"
+                                        alt="Brioche" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Brioche</h3>
+                                    <span class="our-menu-card-price">$3.80</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="pastries" data-name="Palmier"
+                            data-price="3.60" data-order="8">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"
+                                        alt="Palmier" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Palmier</h3>
+                                    <span class="our-menu-card-price">$3.60</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ===== CAKES (10) ===== -->
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cakes" data-name="Fruit Tart"
+                            data-price="6.50" data-order="1">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=600&q=80"
+                                        alt="Fruit Tart" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Fruit Tart</h3>
+                                    <span class="our-menu-card-price">$6.50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cakes" data-name="Opera Cake"
+                            data-price="6.80" data-order="2">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=600&q=80"
+                                        alt="Opera Cake" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Opera Cake</h3>
+                                    <span class="our-menu-card-price">$6.80</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cakes" data-name="Cheesecake"
+                            data-price="6.40" data-order="3">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=600&q=80"
+                                        alt="Cheesecake" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Cheesecake</h3>
+                                    <span class="our-menu-card-price">$6.40</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cakes" data-name="Carrot Cake"
+                            data-price="5.90" data-order="4">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=600&q=80"
+                                        alt="Carrot Cake" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Carrot Cake</h3>
+                                    <span class="our-menu-card-price">$5.90</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cakes" data-name="Chocolate Fondant"
+                            data-price="6.60" data-order="5">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=600&q=80"
+                                        alt="Chocolate Fondant" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Chocolate Fondant</h3>
+                                    <span class="our-menu-card-price">$6.60</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cakes" data-name="Lemon Tart"
+                            data-price="6.20" data-order="6">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=600&q=80"
+                                        alt="Lemon Tart" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Lemon Tart</h3>
+                                    <span class="our-menu-card-price">$6.20</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cakes" data-name="Red Velvet"
+                            data-price="6.50" data-order="7">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=600&q=80"
+                                        alt="Red Velvet" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Red Velvet</h3>
+                                    <span class="our-menu-card-price">$6.50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cakes" data-name="Tiramisu"
+                            data-price="6.90" data-order="8">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=600&q=80"
+                                        alt="Tiramisu" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Tiramisu</h3>
+                                    <span class="our-menu-card-price">$6.90</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cakes" data-name="Mille-Feuille"
+                            data-price="6.70" data-order="9">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=600&q=80"
+                                        alt="Mille-Feuille" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Mille-Feuille</h3>
+                                    <span class="our-menu-card-price">$6.70</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cakes" data-name="Black Forest"
+                            data-price="6.80" data-order="10">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=600&q=80"
+                                        alt="Black Forest" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Black Forest</h3>
+                                    <span class="our-menu-card-price">$6.80</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ===== COOKIES (6) ===== -->
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cookies" data-name="Chocolate Chip"
+                            data-price="3.50" data-order="1">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80"
+                                        alt="Chocolate Chip" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Chocolate Chip</h3>
+                                    <span class="our-menu-card-price">$3.50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cookies" data-name="Macarons"
+                            data-price="6.00" data-order="2">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80"
+                                        alt="Macarons" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Macarons</h3>
+                                    <span class="our-menu-card-price">$6.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cookies" data-name="Double Chocolate"
+                            data-price="3.60" data-order="3">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80"
+                                        alt="Double Chocolate" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Double Chocolate</h3>
+                                    <span class="our-menu-card-price">$3.60</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cookies" data-name="Oat &amp; Raisin"
+                            data-price="3.20" data-order="4">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80"
+                                        alt="Oat &amp; Raisin" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Oat &amp; Raisin</h3>
+                                    <span class="our-menu-card-price">$3.20</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cookies" data-name="Almond Biscotti"
+                            data-price="3.40" data-order="5">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80"
+                                        alt="Almond Biscotti" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Almond Biscotti</h3>
+                                    <span class="our-menu-card-price">$3.40</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="cookies" data-name="Shortbread"
+                            data-price="3.00" data-order="6">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80"
+                                        alt="Shortbread" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Shortbread</h3>
+                                    <span class="our-menu-card-price">$3.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ===== TEA SELECTION (7) ===== -->
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="tea" data-name="Earl Grey"
+                            data-price="3.80" data-order="1">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+                                        alt="Earl Grey" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Earl Grey</h3>
+                                    <span class="our-menu-card-price">$3.80</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="tea" data-name="Jasmine Green"
+                            data-price="3.90" data-order="2">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+                                        alt="Jasmine Green" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Jasmine Green</h3>
+                                    <span class="our-menu-card-price">$3.90</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="tea" data-name="Chamomile"
+                            data-price="3.60" data-order="3">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+                                        alt="Chamomile" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Chamomile</h3>
+                                    <span class="our-menu-card-price">$3.60</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="tea" data-name="Peppermint"
+                            data-price="3.60" data-order="4">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+                                        alt="Peppermint" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Peppermint</h3>
+                                    <span class="our-menu-card-price">$3.60</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="tea" data-name="English Breakfast"
+                            data-price="3.70" data-order="5">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+                                        alt="English Breakfast" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">English Breakfast</h3>
+                                    <span class="our-menu-card-price">$3.70</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="tea" data-name="Chai Latte"
+                            data-price="4.50" data-order="6">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+                                        alt="Chai Latte" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Chai Latte</h3>
+                                    <span class="our-menu-card-price">$4.50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="tea" data-name="Hibiscus"
+                            data-price="3.90" data-order="7">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+                                        alt="Hibiscus" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Hibiscus</h3>
+                                    <span class="our-menu-card-price">$3.90</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ===== SPECIALS (5) ===== -->
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="specials" data-name="Pine Honey Latte"
+                            data-price="5.80" data-order="1">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80"
+                                        alt="Pine Honey Latte" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Pine Honey Latte</h3>
+                                    <span class="our-menu-card-price">$5.80</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="specials" data-name="Forest Berry Tart"
+                            data-price="6.90" data-order="2">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=600&q=80"
+                                        alt="Forest Berry Tart" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Forest Berry Tart</h3>
+                                    <span class="our-menu-card-price">$6.90</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="specials"
+                            data-name="Chestnut Mont Blanc" data-price="7.20" data-order="3">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80"
+                                        alt="Chestnut Mont Blanc" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Chestnut Mont Blanc</h3>
+                                    <span class="our-menu-card-price">$7.20</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="specials"
+                            data-name="Lavender Cold Brew" data-price="5.60" data-order="4">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80"
+                                        alt="Lavender Cold Brew" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Lavender Cold Brew</h3>
+                                    <span class="our-menu-card-price">$5.60</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-lg-3 our-menu-item" data-category="specials" data-name="Seasonal Gift Box"
+                            data-price="24.00" data-order="5">
+                            <div class="our-menu-card">
+                                <div class="our-menu-card-media">
+                                    <i class="fa-solid fa-mug-hot our-menu-card-ph"></i>
+                                    <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=600&q=80"
+                                        alt="Seasonal Gift Box" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="our-menu-card-info">
+                                    <h3 class="our-menu-card-name">Seasonal Gift Box</h3>
+                                    <span class="our-menu-card-price">$24.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="our-menu-pager-wrap">
+                        <nav class="our-menu-pager" id="ourMenuPager" aria-label="Menu pages"></nav>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- =========================================
+         OUR MENU: SIDEBAR + PRODUCTS (SCRIPT)
+         Products and categories are plain HTML above.
+         This script only filters by category, sorts and paginates (8 per page).
+    ========================================= -->
+    <script>
+        (function () {
+            var grid = document.getElementById('ourMenuGrid');
+            if (!grid) return;
+
+            var PER_PAGE = 8;
+
+            var items = Array.prototype.slice.call(grid.querySelectorAll('.our-menu-item'));
+            var catButtons = document.querySelectorAll('.our-menu-cat');
+            var showing = document.getElementById('ourMenuShowing');
+            var sortSelect = document.getElementById('ourMenuSort');
+            var pager = document.getElementById('ourMenuPager');
+            var top = document.getElementById('ourMenuTop');
+
+            var state = { cat: 'drinks', sort: 'popularity', page: 1 };
+
+            function sortList(list) {
+                list.sort(function (a, b) {
+                    if (state.sort === 'low') return a.dataset.price - b.dataset.price;
+                    if (state.sort === 'high') return b.dataset.price - a.dataset.price;
+                    if (state.sort === 'az') return a.dataset.name.localeCompare(b.dataset.name);
+                    return a.dataset.order - b.dataset.order; // popularity
+                });
+                return list;
+            }
+
+            function render() {
+                var list = sortList(items.filter(function (el) {
+                    return el.dataset.category === state.cat;
+                }));
+
+                var total = list.length;
+                var pages = Math.max(1, Math.ceil(total / PER_PAGE));
+                if (state.page > pages) state.page = pages;
+                var start = (state.page - 1) * PER_PAGE;
+                var end = start + PER_PAGE;
+
+                // hide products from other categories
+                items.forEach(function (el) {
+                    if (el.dataset.category !== state.cat) el.classList.add('is-hidden');
+                });
+
+                // put the chosen category in sorted order, show only this page
+                list.forEach(function (el, i) {
+                    grid.appendChild(el);
+                    el.classList.toggle('is-hidden', i < start || i >= end);
+                });
+
+                // "Showing 1-8 of 12 Items"
+                showing.textContent = 'Showing ' + (start + 1) + '–' + Math.min(end, total) + ' of ' + total + ' Items';
+
+                // pagination (hidden when there is only one page)
+                if (pages === 1) {
+                    pager.parentNode.style.display = 'none';
+                    return;
+                }
+                pager.parentNode.style.display = '';
+                var html = '<button type="button" data-go="prev" aria-label="Previous page"' + (state.page === 1 ? ' disabled' : '') + '><i class="fa-solid fa-chevron-left"></i></button>';
+                for (var p = 1; p <= pages; p++) {
+                    html += '<button type="button" class="our-menu-page-num' + (p === state.page ? ' is-active' : '') + '" data-go="' + p + '" aria-label="Page ' + p + '">' + p + '</button>';
+                }
+                html += '<button type="button" data-go="next" aria-label="Next page"' + (state.page === pages ? ' disabled' : '') + '><i class="fa-solid fa-chevron-right"></i></button>';
+                pager.innerHTML = html;
+            }
+
+            // category click
+            catButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    catButtons.forEach(function (b) { b.classList.remove('is-active'); });
+                    btn.classList.add('is-active');
+                    state.cat = btn.dataset.cat;
+                    state.page = 1;
+                    render();
+                });
+            });
+
+            // sort change
+            sortSelect.addEventListener('change', function () {
+                state.sort = sortSelect.value;
+                state.page = 1;
+                render();
+            });
+
+            // pagination click
+            pager.addEventListener('click', function (e) {
+                var btn = e.target.closest('button');
+                if (!btn || btn.disabled) return;
+                var go = btn.dataset.go;
+                if (go === 'prev') state.page--;
+                else if (go === 'next') state.page++;
+                else state.page = parseInt(go, 10);
+                render();
+                top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            render();
+        })();
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ================= FOOTER: SECTION ================= -->
+    <footer class="site-footer">
+
+        <i class="fa-solid fa-leaf footer-leaf"></i>
+
+        <div class="container">
+            <div class="row">
+
+                <!-- Brand + logo -->
+                <div class="col-lg-4 col-md-6 footer-col">
+                    <a class="navbar-brand" href="index.html">
+                        <img src="./assets/img/logo.png" alt="Sous-Bois Logo" class="logo-img footer-logo">
+                    </a>
+                    <p class="footer-about">
+                        A cozy corner of nature in every bite. Great coffee, artisanal pastries and natural
+                        flavors in a warm and elegant atmosphere.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Explore -->
+                <div class="col-lg-2 col-md-6 col-6 footer-col">
+                    <h3 class="footer-heading">Explore</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="./our-menu.html">Our Menu</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="visit-us.html">Visit Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="col-lg-2 col-md-6 col-6 footer-col">
+                    <h3 class="footer-heading">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="service-one.html">Service One</a></li>
+                        <li><a href="service-two.html">Service Two</a></li>
+                        <li><a href="service-three.html">Service Three</a></li>
+                        <li><a href="reserve.html">Reserve a Table</a></li>
+                    </ul>
+                </div>
+
+                <!-- Visit us -->
+                <div class="col-lg-4 col-md-6 footer-col">
+                    <h3 class="footer-heading">Visit Us</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>12 Rue des Bois, 75001 Paris, France</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <a href="tel:+330100000000">+33 01 00 00 00 00</a>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <a href="mailto:hello@sous-bois.com">hello@sous-bois.com</a>
+                        </li>
+                        <li>
+                            <i class="fa-regular fa-clock"></i>
+                            <span>Every day: 8:00 AM - 9:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="footer-bottom">
+            <div class="container">
+                <span>&copy; <span id="footerYear">2026</span> Sous-Bois. All rights reserved.</span>
+                <span class="legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                </span>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- ================= FOOTER: YEAR SCRIPT ================= -->
+    <script>
+        document.getElementById('footerYear').textContent = new Date().getFullYear();
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- =========================================
+         SCRIPTS
+    ========================================= -->
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="./assets/script.js"></script>
+
+</body>
+
+</html>

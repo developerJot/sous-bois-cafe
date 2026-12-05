@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Location | Sous-Bois | Pâtisserie & Café</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./assets/style.css">
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         HEADER SECTION (sticky)
+    ========================================= -->
+    <header class="site-header" id="siteHeader">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+
+                <!-- Logo image (add your logo at images/logo.png) -->
+                <a class="navbar-brand" href="index.html">
+                    <img src="./assets/img/logo.png" alt="Sous-Bois Logo" class="logo-img">
+                </a>
+
+                <!-- Mobile toggle button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <!-- Navigation + reserve button -->
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-lg-auto align-items-lg-center">
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">Home</a>
+                        </li>
+
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="./about.html">About</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="./our-menu.html">Our Menu</a>
+                        </li>
+                        <!-- Services dropdown (laptop + mobile) -->
+                        <!-- <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    Services
+                                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="service-one.html">Service One</a></li>
+                                    <li><a class="dropdown-item" href="service-two.html">Service Two</a></li>
+                                    <li><a class="dropdown-item" href="service-three.html">Service Three</a></li>
+                                </ul>
+                            </li> -->
+
+
+
+                        <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                            <a class="btn btn-contact" href="./visit-us.html">
+                                Visit-Our-Shop <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- =========================================
+         OUR LOCATION: HERO (STYLE)
+    ========================================= -->
+
+
+    <!-- =========================================
+         OUR LOCATION: HERO (SECTION)
+    ========================================= -->
+    <section class="our-location-hero" id="our-location-hero">
+
+        <!-- Cafe front photo (your photo already on the site) -->
+        <div class="our-location-hero-bg">
+            <img src="./assets/img/cafe-outside.png" alt="Sous-Bois cafe front with green awning">
+        </div>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7">
+                    <p class="our-location-hero-tag">Visit Us</p>
+                    <h1 class="our-location-hero-title">Our Location</h1>
+                    <p class="our-location-hero-text">
+                        Step into our cozy café, enjoy great coffee, and experience the Sous-Bois atmosphere.
+                    </p>
+                    <a href="#our-location-map" class="our-location-hero-btn">
+                        Find Us <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- =========================================
+         OUR LOCATION: CONTACT BAR + MAP + PLAN YOUR VISIT (STYLE)
+    ========================================= -->
+    <style>
+        /* =========================================
+           OUR LOCATION - CONTACT BAR
+        ========================================= */
+        .our-location-info {
+            --our-location-radius: 22px;
+            position: relative;
+            z-index: 5;
+            margin-top: -62px;
+            padding-bottom: 34px;
+            /* top 62px lets the hero show behind the bar, the rest is cream */
+            background: linear-gradient(to bottom, transparent 62px, var(--cream) 62px);
+        }
+
+        .our-location-info-bar {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            background: var(--green);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 28px 30px;
+            box-shadow: 0 24px 50px color-mix(in srgb, var(--green) 35%, transparent);
+        }
+
+        .our-location-info-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 4px 20px;
+        }
+
+        .our-location-info-item+.our-location-info-item {
+            border-left: 1px solid var(--border);
+        }
+
+        .our-location-info-icon {
+            width: 58px;
+            height: 58px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--cream);
+            color: var(--green);
+            font-size: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .our-location-info-item:hover .our-location-info-icon {
+            background: var(--gold);
+            transform: scale(1.08);
+        }
+
+        .our-location-info-label {
+            display: block;
+            color: var(--cream);
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 2px;
+        }
+
+        .our-location-info-value {
+            display: block;
+            color: var(--cream);
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.4;
+        }
+
+        a.our-location-info-value {
+            font-size: 26px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        a.our-location-info-value:hover {
+            color: var(--gold);
+        }
+
+        /* leaves that stick out of the bar corners */
+        .our-location-info-leaf {
+            position: absolute;
+            font-size: 100px;
+            color: var(--green-light);
+            pointer-events: none;
+        }
+
+        .our-location-info-leaf.leaf-a {
+            left: -34px;
+            bottom: -36px;
+            transform: rotate(40deg);
+        }
+
+        .our-location-info-leaf.leaf-b {
+            right: -34px;
+            bottom: -46px;
+            font-size: 120px;
+            transform: rotate(-40deg) scaleX(-1);
+        }
+
+        /* =========================================
+           OUR LOCATION - MAP
+        ========================================= */
+        .our-location-map-section {
+            position: relative;
+            background: var(--cream);
+            padding: 0 0 80px;
+            scroll-margin-top: 90px;
+        }
+
+        .our-location-map {
+            height: 500px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--green-light);
+            box-shadow: 0 20px 40px color-mix(in srgb, var(--green) 20%, transparent);
+        }
+
+        .our-location-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        /* =========================================
+           OUR LOCATION - PLAN YOUR VISIT
+        ========================================= */
+        .our-location-visit {
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: 500px;
+            background: var(--green);
+            padding: 90px 0 50px;
+            overflow: hidden;
+        }
+
+        /* wavy cream edge on top */
+        .our-location-visit::before {
+            content: "";
+            position: absolute;
+            top: -1px;
+            left: -10%;
+            width: 120%;
+            height: 46px;
+            background: var(--cream);
+            border-radius: 0 0 50% 50% / 0 0 100% 100%;
+            z-index: 3;
+        }
+
+        .our-location-visit .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .our-location-visit-leaf {
+            position: absolute;
+            color: var(--gold);
+            opacity: 0.16;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .our-location-visit-leaf.leaf-a {
+            right: -15px;
+            top: 80px;
+            font-size: 110px;
+            transform: rotate(-35deg) scaleX(-1);
+        }
+
+        .our-location-visit-leaf.leaf-b {
+            right: -10px;
+            bottom: 60px;
+            font-size: 120px;
+            transform: rotate(30deg) scaleX(-1);
+        }
+
+        /* photo */
+        .our-location-visit-img {
+            position: relative;
+            height: 300px;
+            margin-bottom: 36px;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .our-location-visit-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .our-location-visit-img:hover img {
+            transform: scale(1.05);
+        }
+
+        /* text */
+        .our-location-visit-tag {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 14px;
+            color: var(--cream);
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .our-location-visit-tag::after {
+            content: "";
+            flex: 1;
+            max-width: 260px;
+            height: 1px;
+            background: var(--gold);
+            opacity: 0.6;
+        }
+
+        .our-location-visit-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            color: var(--cream);
+            font-size: clamp(36px, 4.4vw, 52px);
+            line-height: 1.1;
+            margin-bottom: 18px;
+        }
+
+        .our-location-visit-text {
+            color: var(--cream);
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.8;
+            max-width: 440px;
+            margin-bottom: 30px;
+        }
+
+        .our-location-perks {
+            display: flex;
+            gap: 30px;
+        }
+
+        .our-location-perk {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: var(--gold);
+            font-size: 15px;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .our-location-perk-icon {
+            width: 66px;
+            height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            font-size: 25px;
+            color: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .our-location-perk:hover .our-location-perk-icon {
+            background: var(--gold);
+            color: var(--green);
+            transform: translateY(-4px);
+        }
+
+        /* ---------- Laptop: photo sticks to the left edge ---------- */
+        @media (min-width: 992px) {
+            .our-location-visit-img {
+                position: absolute;
+                top: 60px;
+                left: 0;
+                bottom: 16px;
+                width: 52%;
+                height: auto;
+                margin: 0;
+                border: none;
+                border-radius: 0 90px 90px 0 / 0 80px 80px 0;
+                z-index: 1;
+            }
+        }
+
+        /* ---------- Tablet + phone ---------- */
+        @media (max-width: 991.98px) {
+            .our-location-visit {
+                display: block;
+                padding: 76px 0 56px;
+            }
+
+            .our-location-visit-text-wrap {
+                text-align: center;
+            }
+
+            .our-location-visit-tag {
+                justify-content: center;
+            }
+
+            .our-location-visit-tag::before {
+                content: "";
+                width: 40px;
+                height: 1px;
+                background: var(--gold);
+                opacity: 0.6;
+            }
+
+            .our-location-visit-text {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .our-location-perks {
+                justify-content: center;
+            }
+
+            .our-location-visit-leaf.leaf-a {
+                display: none;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .our-location-info {
+                margin-top: -52px;
+                background: linear-gradient(to bottom, transparent 52px, var(--cream) 52px);
+            }
+
+            .our-location-info-bar {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                padding: 24px 18px;
+                border-radius: 22px;
+            }
+
+            .our-location-info-item {
+                justify-content: flex-start;
+                padding: 0 6px;
+            }
+
+            .our-location-info-item+.our-location-info-item {
+                border-left: none;
+                border-top: 1px solid var(--border);
+                padding-top: 18px;
+            }
+
+            a.our-location-info-value {
+                font-size: 22px;
+            }
+
+            .our-location-info-leaf {
+                display: none;
+            }
+
+            .our-location-map-section {
+                padding-bottom: 60px;
+            }
+
+            .our-location-map {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .our-location-perks {
+                gap: 16px;
+            }
+
+            .our-location-perk {
+                font-size: 13px;
+            }
+
+            .our-location-perk-icon {
+                width: 58px;
+                height: 58px;
+                font-size: 22px;
+            }
+
+            .our-location-visit-img {
+                height: 240px;
+            }
+        }
+    </style>
+
+    <!-- =========================================
+         OUR LOCATION: CONTACT BAR (SECTION)
+    ========================================= -->
+    <section class="our-location-info" id="our-location-info">
+        <div class="container">
+            <div class="our-location-info-bar">
+
+                <i class="fa-solid fa-leaf our-location-info-leaf leaf-a"></i>
+                <i class="fa-solid fa-leaf our-location-info-leaf leaf-b"></i>
+
+                <div class="our-location-info-item">
+                    <span class="our-location-info-icon"><i class="fa-solid fa-phone"></i></span>
+                    <div>
+                        <span class="our-location-info-label">Call Us</span>
+                        <a href="tel:+919876543210" class="our-location-info-value">+91 98765 43210</a>
+                    </div>
+                </div>
+
+                <div class="our-location-info-item">
+                    <span class="our-location-info-icon"><i class="fa-solid fa-location-dot"></i></span>
+                    <div>
+                        <span class="our-location-info-label">Our Location</span>
+                        <span class="our-location-info-value">123 Green Park Avenue, New Delhi – 110016</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         OUR LOCATION: MAP (SECTION)
+    ========================================= -->
+    <section class="our-location-map-section" id="our-location-map">
+        <div class="container">
+            <div class="our-location-map">
+                <!-- Google Maps embed. To change the place: open Google Maps > Share > Embed a map > copy the src link -->
+                <iframe src="https://www.google.com/maps?q=Green+Park+Avenue,+New+Delhi+110016&output=embed"
+                    title="Sous-Bois Café location on Google Maps" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         OUR LOCATION: PLAN YOUR VISIT (SECTION)
+    ========================================= -->
+    <section class="our-location-visit" id="our-location-visit">
+
+        <i class="fa-solid fa-leaf our-location-visit-leaf leaf-a"></i>
+        <i class="fa-solid fa-leaf our-location-visit-leaf leaf-b"></i>
+
+        <!-- Photo on the left (your photo already on the site) -->
+        <div class="our-location-visit-img">
+            <img src="./assets/img/the-interior.png" alt="Sous-Bois cafe interior" loading="lazy">
+        </div>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 offset-lg-6 our-location-visit-text-wrap">
+                    <p class="our-location-visit-tag">Plan Your Visit</p>
+                    <h2 class="our-location-visit-title">A Warm Welcome<br>Awaits You</h2>
+                    <p class="our-location-visit-text">
+                        Whether it’s a coffee break, a casual meetup, or a special occasion — we’d love to have you.
+                    </p>
+
+                    <div class="our-location-perks">
+                        <div class="our-location-perk">
+                            <span class="our-location-perk-icon"><i class="fa-solid fa-mug-hot"></i></span>
+                            Great Coffee
+                        </div>
+                        <div class="our-location-perk">
+                            <span class="our-location-perk-icon"><i class="fa-solid fa-cake-candles"></i></span>
+                            Fresh Bakes
+                        </div>
+                        <div class="our-location-perk">
+                            <span class="our-location-perk-icon"><i class="fa-solid fa-couch"></i></span>
+                            Cozy Ambience
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ================= FOOTER: SECTION ================= -->
+    <footer class="site-footer">
+
+        <i class="fa-solid fa-leaf footer-leaf"></i>
+
+        <div class="container">
+            <div class="row">
+
+                <!-- Brand + logo -->
+                <div class="col-lg-4 col-md-6 footer-col">
+                    <a class="navbar-brand" href="index.html">
+                        <img src="./assets/img/logo.png" alt="Sous-Bois Logo" class="logo-img footer-logo">
+                    </a>
+                    <p class="footer-about">
+                        A cozy corner of nature in every bite. Great coffee, artisanal pastries and natural
+                        flavors in a warm and elegant atmosphere.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Explore -->
+                <div class="col-lg-2 col-md-6 col-6 footer-col">
+                    <h3 class="footer-heading">Explore</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="./our-menu.html">Our Menu</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="visit-us.html">Visit Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="col-lg-2 col-md-6 col-6 footer-col">
+                    <h3 class="footer-heading">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="service-one.html">Service One</a></li>
+                        <li><a href="service-two.html">Service Two</a></li>
+                        <li><a href="service-three.html">Service Three</a></li>
+                        <li><a href="reserve.html">Reserve a Table</a></li>
+                    </ul>
+                </div>
+
+                <!-- Visit us -->
+                <div class="col-lg-4 col-md-6 footer-col">
+                    <h3 class="footer-heading">Visit Us</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>12 Rue des Bois, 75001 Paris, France</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <a href="tel:+330100000000">+33 01 00 00 00 00</a>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <a href="mailto:hello@sous-bois.com">hello@sous-bois.com</a>
+                        </li>
+                        <li>
+                            <i class="fa-regular fa-clock"></i>
+                            <span>Every day: 8:00 AM - 9:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="footer-bottom">
+            <div class="container">
+                <span>&copy; <span id="footerYear">2026</span> Sous-Bois. All rights reserved.</span>
+                <span class="legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                </span>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- ================= FOOTER: YEAR SCRIPT ================= -->
+    <script>
+        document.getElementById('footerYear').textContent = new Date().getFullYear();
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- =========================================
+         SCRIPTS
+    ========================================= -->
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="./assets/script.js"></script>
+
+</body>
+
+</html>
